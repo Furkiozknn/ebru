@@ -69,7 +69,7 @@
 - **Master's seals & ranks:** Reaching 90% match within par strokes and without hints earns a red wax master's seal; 18 seals advance your rank from apprentice (*çırak*) through journeyman (*kalfa*) to master (*usta*). Total of 54 stars.
 - **Undo:** Keeps the last 12 strokes; clearing the tray (`R`) is undoable too.
 - **Free tray & water thickness:** Paint whatever you like without targets. Press `T` to toggle water thickness: thin, medium, or thick (scales drop radius, spacing, and awl/comb wake; lessons, targets and bot always use the medium table).
-- **Bookbinding & gallery:** In the free tray, `Enter` saves a 256 px JPEG of the sheet to the gallery (up to 12 sheets in `localStorage`). Press `B` (or the Bind button) to bind any saved sheet into a book cover with leather spine and corners.
+- **Bookbinding, gallery & PNG export:** In the free tray, `Enter` saves a 256 px JPEG of the sheet to the gallery (up to 12 sheets in `localStorage`). Press `B` (or the Bind button) to bind any saved sheet into a book cover with leather spine and corners. Click any gallery or One Breath wall print to open a large preview, and save finished sheets, bound covers, or wall prints as PNG.
 - **UNESCO Ebru facts:** "Did you know?" facts on title and result cards come from the UNESCO Representative List entry for ebru (inscribed 2014): earth pigments on thickened water worked with horsehair brushes, taken up on paper, used in bookbinding, learned over years from master to apprentice.
 
 </details>
@@ -197,6 +197,22 @@ Maintenance update by **Claude Fable 5.2** with Claude Code. Full list in Turkis
 - **Phone fix:** the master's live note no longer overlaps the pigment-name label above the tray.
 - **Page polish:** Turkish description and share card text (Open Graph and Twitter), `theme-color`, SVG favicon, canonical link, a Turkish `404.html`, and a "More games" link on the title screen (hidden on portals).
 - **Smoke test:** `node test/duman.mjs` opens the game on desktop (1366x768) and phone (390x844), starts a lesson, paints a stroke, pauses, checks for overflow and console errors. It needs `playwright-core` and a Chromium-based browser from the environment (`PW_CORE`, `PW_CHROMIUM`); nothing is added to the repo. The older `tools/smoke.mjs` and `tools/gate.mjs` are unchanged.
+
+### v2.2 update (2026-12)
+
+Stability, accessibility and export update. Full list in Turkish: [CHANGELOG.md](CHANGELOG.md).
+
+- **PNG export & large preview:** save finished lesson sheets, bound book covers and One Breath prints as PNG; click any gallery or wall print to view it larger and download.
+- **Keyboard & overlay fixes:** browser `Ctrl`/`Alt`/`Meta` shortcuts are preserved, background hotkeys lock while overlays are open, `Esc` closes every dialog, and deleting from the gallery keeps the quick-bind index in sync.
+- **Quality, mobile & accessibility:** switching to Low quality now disables post-processing bloom, phone HUD fits in two rows with dynamic toast offset, and Arena text scaling, `autoPause`, dialog ARIA roles and focus trapping are wired into the game.
+
+### v2.3 update (2026-12)
+
+Gameplay update; lessons, scoring and existing saves are unchanged. Full list in Turkish: [CHANGELOG.md](CHANGELOG.md).
+
+- **Personal bests:** each lesson remembers your best match (and fewest strokes when solved); shown on the result card and the lesson map (save key `arena.ebru.rekor.v1`).
+- **First-stroke guide (Settings, off by default):** shows the free first-stroke ghost in every lesson, not only the first three.
+- **Pigment numbers (Settings, off by default):** fixed numbers on the pigment buttons and in the selected-pigment label, as a colour-blind aid.
 
 ### Claude Game Arena
 
