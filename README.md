@@ -206,6 +206,14 @@ Stability, accessibility and export update. Full list in Turkish: [CHANGELOG.md]
 - **Keyboard & overlay fixes:** browser `Ctrl`/`Alt`/`Meta` shortcuts are preserved, background hotkeys lock while overlays are open, `Esc` closes every dialog, and deleting from the gallery keeps the quick-bind index in sync.
 - **Quality, mobile & accessibility:** switching to Low quality now disables post-processing bloom, phone HUD fits in two rows with dynamic toast offset, and Arena text scaling, `autoPause`, dialog ARIA roles and focus trapping are wired into the game.
 
+### v2.3 update (2026-12)
+
+Gameplay update; lessons, scoring and existing saves are unchanged. Full list in Turkish: [CHANGELOG.md](CHANGELOG.md).
+
+- **Personal bests:** each lesson remembers your best match (and fewest strokes when solved); shown on the result card and the lesson map (save key `arena.ebru.rekor.v1`).
+- **First-stroke guide (Settings, off by default):** shows the free first-stroke ghost in every lesson, not only the first three.
+- **Pigment numbers (Settings, off by default):** fixed numbers on the pigment buttons and in the selected-pigment label, as a colour-blind aid.
+
 ### Claude Game Arena
 
 Ebru is part of the **Claude Game Arena** series, where each game is built by a Claude model from one prompt.

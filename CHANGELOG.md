@@ -1,5 +1,14 @@
 # Değişiklik günlüğü
 
+## v2.3 · Aralık 2026
+
+Oynanış güncellemesi. Dersler, puanlama, bulmaca üretimi ve mevcut kayıtlar değişmedi; yeni özellikler ekleme niteliğindedir ve varsayılan olarak kapalı ya da yalnızca bilgi gösterir.
+
+### Yenilikler
+- **Kişisel rekorlar:** Her dersin en iyi uyum yüzdesi (ve çözüldüyse en az hamle sayısı) kaydedilir; sonuç ekranında "Yeni kişisel rekor!" satırı ve ders haritasında dersin yanında en iyi yüzde görünür. Günün Meydan Okuması sayılmaz. Yeni kayıt anahtarı: `arena.ebru.rekor.v1`.
+- **İlk hamle rehberi (Ayarlar):** Açıldığında ilk 3 dersteki gibi her dersin ilk hamlesinin hayaleti suda gösterilir. Usta mührü için ipucu sayılmaz. Varsayılan kapalı (`arena.ebru.settings` içinde `guide`).
+- **Boya numaraları (Ayarlar, renk körlüğü yardımı):** Boya düğmelerinin üstünde sabit numara ve seçili boya adının yanında aynı numara görünür. Varsayılan kapalı (`arena.ebru.settings` içinde `cbLabels`).
+
 ## v2.2 · Aralık 2026
 
 Kararlılık, erişilebilirlik ve yaratıcı dışa aktarım güncellemesi. Oyun dengesi, kayıt anahtarları (`arena.ebru.*`) ve mevcut kayıtlar değişmedi.

@@ -550,6 +550,7 @@ i[data-icon] svg { width: 100%; height: 100%; }
   transform: scale(1.12);
 }
 .sw.pulse { animation: amber-lantern-pulse 1.2s ease-in-out infinite; }
+.sw .cbn { position: absolute; inset: 0; display: grid; place-items: center; font: 700 15px/1 system-ui, sans-serif; pointer-events: none; z-index: 1; text-shadow: 0 0 2px rgba(0,0,0,0.25); }
 .sw:disabled { opacity: 0.25; cursor: default; transform: none; }
 /* the selected pigment's name, over the tray: colour is not the only cue (pointer-events off, never covers a button) */
 .swname { position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); pointer-events: none; white-space: nowrap;
@@ -2785,7 +2786,7 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test,
     <p class="rankline" id="rankLine"></p>
     <p class="fact" id="factLine"></p>
     <p class="footer">Claude Game Arena · <a href="https://github.com/Furkiozknn" target="_blank" rel="noopener">built by Claude Fable 5.1</a></p>
-    <p class="footer2"><button type="button" id="bNews"><span id="newsTag">v2.2 · Aralık 2026</span>&nbsp;·&nbsp;<span data-t="newsBtn"></span></button><a id="aHub" href="https://furkiozknn.github.io/" target="_blank" rel="noopener" data-t="moreGames"></a></p>
+    <p class="footer2"><button type="button" id="bNews"><span id="newsTag">v2.3 · Aralık 2026</span>&nbsp;·&nbsp;<span data-t="newsBtn"></span></button><a id="aHub" href="https://furkiozknn.github.io/" target="_blank" rel="noopener" data-t="moreGames"></a></p>
   </div>
 </div>
 
@@ -2822,6 +2823,8 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test,
     <label class="sl"><span data-t="effects"></span><input type="range" id="sSfx" min="0" max="1" step="0.05"></label>
     <div class="row"><span class="lbl" data-t="language"></span><div class="seg" id="segLang"><button data-v="tr">Türkçe</button><button data-v="en">English</button></div></div>
     <div class="row"><span class="lbl" data-t="quality"></span><div class="seg" id="segQ"><button data-v="low" data-t="low"></button><button data-v="high" data-t="high"></button></div></div>
+    <div class="row"><span class="lbl" data-t="guideLbl"></span><div class="seg" id="segGuide"><button data-v="0" data-t="swOff"></button><button data-v="1" data-t="swOn"></button></div></div>
+    <div class="row"><span class="lbl" data-t="cbLbl"></span><div class="seg" id="segCb"><button data-v="0" data-t="swOff"></button><button data-v="1" data-t="swOn"></button></div></div>
     <div class="row"><span class="lbl" data-t="fullscreen"></span><button class="btn" id="bFull"><i data-icon="full"></i><span data-t="fullscreen"></span></button></div>
     <button class="btn w" id="bA11y"><span data-t="a11y"></span></button>
     <button class="btn primary w" id="bSetBack" style="margin-top:6px"><span data-t="back"></span></button>
@@ -2844,6 +2847,7 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test,
   <div class="panel glass wide" role="dialog" aria-modal="true" aria-labelledby="rTitle">
     <div class="rhead"><h2 class="serif" id="rTitle"></h2><div class="bigstars" id="rStars"></div><img class="cat" id="rCat" alt="" hidden></div>
     <p class="rec" id="rRec" hidden></p>
+    <p class="rec" id="rPb" hidden></p>
     <p class="rec" id="rDaily" hidden></p>
     <div class="two">
       <div><canvas class="sheetimg" id="rSheet" width="400" height="300"></canvas><p class="cap" id="rSheetCap"></p></div>
@@ -2989,11 +2993,11 @@ const ARENA_URL = 'https://furkiozknn.github.io/ebru/';
 // first frame and skipped with ?noassets (or on file://, where WebGL cannot read a local image).
 const ASSETS = { used: !FLAG.noassets, loaded: [], failed: [], skipped: FLAG.noassets, note: 'stil-3d webp renders (characters, back wall) only, everything else procedural' };
 const KEY = 'arena.ebru.';
-const APP_VERSION = 'v2.2', APP_DATE = { tr: 'Aralık 2026', en: 'December 2026' };
+const APP_VERSION = 'v2.3', APP_DATE = { tr: 'Aralık 2026', en: 'December 2026' };
 function load(k, def) { try { const v = localStorage.getItem(KEY + k); return v ? Object.assign(def, JSON.parse(v)) : def; } catch (e) { return def; } }
 function store(k, v) { if (FLAG.nosave || FLAG.auto) return; try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
 const isPhone = matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 820;
-const SET = load('settings', { master: 0.8, music: 0.6, sfx: 0.8, lang: /^tr/i.test(navigator.language || '') ? 'tr' : 'en', quality: isPhone ? 'low' : 'high', musicOn: true, sfxOn: true });
+const SET = load('settings', { master: 0.8, music: 0.6, sfx: 0.8, lang: /^tr/i.test(navigator.language || '') ? 'tr' : 'en', quality: isPhone ? 'low' : 'high', musicOn: true, sfxOn: true, guide: false, cbLabels: false });
 if (FLAG.lang === 'tr' || FLAG.lang === 'en') SET.lang = FLAG.lang;
 if (FLAG.low) SET.quality = 'low';
 // v2 adds `seals` (master's seals per lesson); v1 saves load unchanged because missing fields keep their defaults
@@ -3010,6 +3014,20 @@ try { const b = localStorage.getItem(KEY + 'bound'); BOUND = b ? JSON.parse(b) :
   GALLERY = gOk; BOUND = bOk;
 }
 function saveSettings() { store('settings', SET); }
+// v2.3: personal bests per lesson; its own versioned key (arena.ebru.rekor.v1 = {v:1, m:{lessonIndex:{p:bestMatchPct, s:fewestStrokesWhenSolved}}})
+const REK_KEY = KEY + 'rekor.v1', REK = {};
+try {
+  const rk = JSON.parse(localStorage.getItem(REK_KEY) || 'null');
+  if (rk && rk.v === 1 && rk.m && typeof rk.m === 'object') for (const k of Object.keys(rk.m)) { const e = rk.m[k]; if (e && Number.isFinite(e.p) && /^\d+$/.test(k) && +k < 18) REK[k] = { p: Math.max(0, Math.min(100, Math.round(e.p))), s: Number.isFinite(e.s) ? Math.max(1, Math.round(e.s)) : 0 }; }
+} catch (e) { /* ignore a broken record */ }
+function saveRek() { if (FLAG.nosave || FLAG.auto) return; try { localStorage.setItem(REK_KEY, JSON.stringify({ v: 1, m: REK })); } catch (e) { /* private mode */ } }
+// records one finished lesson sheet; returns which bests were beaten (an earlier record must exist for it to count as "new")
+function noteRek(idx, pct, strokes, solved) {
+  const old = REK[idx], e = old ? { p: old.p, s: old.s } : { p: 0, s: 0 }, res = { pct: false, strokes: false, first: !old };
+  if (pct > e.p) { e.p = pct; res.pct = !!old; }
+  if (solved && (!e.s || strokes < e.s)) { e.s = strokes; res.strokes = !!(old && old.s); }
+  REK[idx] = e; saveRek(); return res;
+}
 function saveProg() { store('save', PROG); }
 function saveGallery() { store('gallery', GALLERY); store('bound', BOUND); }
 // Tek Nefes gallery wall: its own versioned key (arena.ebru.duvar.v1 = {v:1, items:[{img, at, b, s, d}]}), so the
@@ -3081,6 +3099,9 @@ const I18N = {
     news2: 'Klavye ve pencere kararlılığı: tüm pencerelerde Esc ile kapatma, pencere açıkken arka plan tuş kilidi ve Ctrl/Alt/Meta tarayıcı kısayol koruması.',
     news3: 'Gerçek Düşük kalite ve kompakt mobil üst çubuk: düşük kalitede post-processing kapanır; telefonda üst çubuk iki satıra sığar.',
     news4: 'Erişilebilirlik uyumu: yazı ölçeği ve otomatik duraklatma ayarları oyuna bağlandı; tüm pencerelere dialog ve odak yönetimi eklendi.',
+    news5: 'Kişisel rekorlar, ilk hamle rehberi ve boya numaraları: her dersin en iyi uyumu ders haritasında ve sonuç ekranında; Ayarlar\'dan rehber ve renk körlüğü numaraları açılır.',
+    guideLbl: 'Her derste ilk hamle rehberi', cbLbl: 'Boya numaraları (renk körlüğü)', swOn: 'Açık', swOff: 'Kapalı',
+    pbLine: 'Kişisel rekor: %{p} uyum', pbLineS: 'Kişisel rekor: %{p} uyum · {s} hamle', pbNew: 'Yeni kişisel rekor!', pbFirst: 'İlk denemen kaydedildi', pbMapTip: 'Rekor %{p}',
     download: 'PNG indir', downloaded: 'PNG indirildi', downloadFail: 'PNG indirilemedi', close: 'Kapat', zoomHint: 'Büyütmek için tıkla',
     bdFirst: 'İlk kâğıt', bdFirstD: 'Bir dersi çöz', bdCh1: 'Temel usta', bdCh1D: '1. bölümü bitir', bdCh2: 'Tarak ustası', bdCh2D: '2. bölümü bitir', bdCh3: 'Çiçek ustası', bdCh3D: '3. bölümü bitir',
     bdSeal: 'Mühürlü', bdSealD: '3 usta mührü', bdGal: 'Koleksiyoncu', bdGalD: 'Galeride 5 sayfa', bdBind: 'Ciltçi', bdBindD: 'Bir sayfayı ciltle', bdBreath: 'Tek nefes', bdBreathD: 'Duvara bir baskı as', bdStreak: 'Düzenli', bdStreakD: '3 günlük meydan okuma serisi',
@@ -3134,6 +3155,9 @@ const I18N = {
     news2: 'Keyboard & overlay fixes: Esc closes every window, background hotkeys lock while an overlay is open, and Ctrl/Alt/Meta browser shortcuts are preserved.',
     news3: 'True Low quality & compact phone HUD: post-processing turns off on Low quality; the phone top bar now fits in two rows.',
     news4: 'Accessibility wiring: text scale and auto-pause settings now apply to the game, with dialog semantics and focus handling on every modal.',
+    news5: 'Personal bests, first-stroke guide and pigment numbers: each lesson\'s best match shows on the lesson map and result card; turn on the guide and colour-blind numbers in Settings.',
+    guideLbl: 'First-stroke guide in every lesson', cbLbl: 'Pigment numbers (colour-blind aid)', swOn: 'On', swOff: 'Off',
+    pbLine: 'Personal best: {p}% match', pbLineS: 'Personal best: {p}% match · {s} strokes', pbNew: 'New personal best!', pbFirst: 'Your first attempt is saved', pbMapTip: 'Best {p}%',
     download: 'Save PNG', downloaded: 'PNG saved', downloadFail: 'Could not save PNG', close: 'Close', zoomHint: 'Click to enlarge',
     bdFirst: 'First sheet', bdFirstD: 'Solve a lesson', bdCh1: 'Basics master', bdCh1D: 'Finish chapter 1', bdCh2: 'Comb master', bdCh2D: 'Finish chapter 2', bdCh3: 'Flower master', bdCh3D: 'Finish chapter 3',
     bdSeal: 'Sealed', bdSealD: '3 master seals', bdGal: 'Collector', bdGalD: '5 sheets in the gallery', bdBind: 'Bookbinder', bdBindD: 'Bind a sheet', bdBreath: 'One breath', bdBreathD: 'Hang a print on the wall', bdStreak: 'Regular', bdStreakD: '3-day daily streak',
@@ -4457,7 +4481,7 @@ function setTool(k, silent) {
   if (!silent) { sfxClick(); toast(t(k)); }
   redrawOverlay();
 }
-function showColourName() { const e = $('swName'); if (!e) return; const c = PAL[G.colour]; e.innerHTML = c ? `<i style="background:${c.hex}"></i>${c[SET.lang]}` : ''; }
+function showColourName() { const e = $('swName'); if (!e) return; const c = PAL[G.colour]; e.innerHTML = c ? `<i style="background:${c.hex}"></i>${SET.cbLabels ? (G.colour + 1) + ' · ' : ''}${c[SET.lang]}` : ''; }
 function setColour(i, silent) {
   if (!allowedColours().includes(i)) { if (!silent) toast(t('colourLocked'), 'bad'); return; }
   G.colour = i; for (const b of document.querySelectorAll('#swatches .sw')) b.classList.toggle('sel', +b.dataset.c === i);
@@ -4492,7 +4516,7 @@ function showCoach(fresh = true) {
   $('coNote').innerHTML = `<b>${t('usta')}:</b> ${L.note[SET.lang]}`;
   $('coChips').innerHTML = L.tools.map(k => `<span class="chip"><i data-icon="${k === 'biz' ? 'awl' : k === 'tarak' ? 'comb' : k === 'big' ? 'drop' : 'brush'}"></i>${t(k)}</span>`).join('') +
     `<span class="chip">${ICON.star.replace('<svg', '<svg style="width:14px;height:14px;fill:#d9a441"')}${t('star1')} · ${t('star2')} · ${t('parN', { n: L.par })}</span>`;
-  $('coTip').textContent = L.index < 3 ? t('coachGhost') : t('coachTip');
+  $('coTip').textContent = L.index < 3 || SET.guide ? t('coachGhost') : t('coachTip');
   fillIcons($('coChips'));
   const c = $('coach'); c.hidden = false; c.classList.remove('out'); G.coach = true;
   if (fresh) $('bCoachOk').focus();
@@ -4723,6 +4747,14 @@ function finishSheet() {
   $('rTitle').textContent = solved ? t('solved') : t('notYet');
   $('rStars').innerHTML = [0, 1, 2].map(i => ICON.star.replace('<svg', `<svg class="${i < stars ? 'on' : ''}"`)).join('');
   $('rRec').hidden = !(record && solved); $('rRec').textContent = t('newRecord');
+  { // v2.3 personal best of this lesson (daily runs are not counted, like stars)
+    const pbEl = $('rPb'); pbEl.hidden = true;
+    if (!daily) {
+      const rk = noteRek(L.index, pct, r.strokes, solved), e = REK[L.index];
+      const line = e.s ? t('pbLineS', { p: e.p, s: e.s }) : t('pbLine', { p: e.p });
+      pbEl.textContent = rk.pct || rk.strokes ? t('pbNew') + ' ' + line : rk.first ? t('pbFirst') + ' · ' + line : line; pbEl.hidden = false;
+    }
+  }
   showResultSheet(false); $('rTarget').getContext('2d').drawImage(buildTarget(L).can, 0, 0, 400, 300);
   $('rKv').innerHTML = `<div><b>${pct}%</b><span>${t('matchLbl')}</span></div><div><b>${r.strokes}/${L.par}</b><span>${t('strokesLbl')} · ${t('par')}</span></div><div><b>${stars}/3</b><span>${t('starsLbl')}</span></div>`;
   // critique: the worst two deviations, on a failed sheet or when the seal was missed on match
@@ -4819,7 +4851,8 @@ function buildMap() {
     for (let i = ch.from; i < ch.from + 6; i++) {
       const L = LESSONS[i], st = PROG.stars[i] || 0, unlocked = i === 0 || (PROG.stars[i - 1] || 0) > 0;
       const b = document.createElement('button'); b.disabled = !unlocked; b.className = st ? 'done' : i === next ? 'next' : '';
-      b.innerHTML = `<small>${i + 1}</small>${L.name[SET.lang]}<span class="stars">${[0, 1, 2].map(k => ICON.star.replace('<svg', `<svg class="${k < st ? 'on' : ''}"`)).join('')}</span>` + (PROG.seals[i] ? `<span class="seal" title="${t('seal')}">${ICON.seal}</span>` : '');
+      const pb = REK[i]; if (pb && unlocked) b.title = t('pbMapTip', { p: pb.p });
+      b.innerHTML = `<small>${i + 1}${pb && unlocked ? ' · %' + pb.p : ''}</small>${L.name[SET.lang]}<span class="stars">${[0, 1, 2].map(k => ICON.star.replace('<svg', `<svg class="${k < st ? 'on' : ''}"`)).join('')}</span>` + (PROG.seals[i] ? `<span class="seal" title="${t('seal')}">${ICON.seal}</span>` : '');
       if (!unlocked) b.setAttribute('aria-label', t('locked'));
       b.addEventListener('click', () => { sfxClick(); startLesson(i); });
       grid.appendChild(b);
@@ -4831,7 +4864,7 @@ function buildMap() {
 function startLesson(i, daily) {
   G.lesson = i; G.L = LESSONS[i]; G.free = false; G.daily = daily || null;
   beginPlay(); showCoach();
-  if (i < 3) setHint(0, true);
+  if (i < 3 || SET.guide) setHint(0, true); // v2.3: the opt-in "guide" setting shows the free first-stroke ghost in every lesson
 }
 function beginPlay() {
   const L = G.L; G.state = 'play'; G.paused = false; nefesOff();
@@ -4877,6 +4910,11 @@ function buildSwatches() {
   const allowed = allowedColours();
   for (const i of allowed) {
     const b = document.createElement('button'); b.className = 'sw'; b.dataset.c = i; b.style.background = PAL[i].hex; b.title = PAL[i][SET.lang]; b.setAttribute('aria-label', PAL[i][SET.lang]);
+    if (SET.cbLabels) { // v2.3 colour-blind aid: a fixed pigment number on the swatch, in ink that contrasts with the pigment
+      const n = document.createElement('span'); n.className = 'cbn'; n.textContent = String(i + 1);
+      const h = PAL[i].hex, lum = 0.299 * parseInt(h.slice(1, 3), 16) + 0.587 * parseInt(h.slice(3, 5), 16) + 0.114 * parseInt(h.slice(5, 7), 16);
+      n.style.color = lum > 140 ? '#1a1410' : '#fff'; b.appendChild(n);
+    }
     b.addEventListener('click', () => setColour(i)); w.appendChild(b);
   }
   for (const b of document.querySelectorAll('#toolGrp .tbtn')) { const ok = allowedTools().includes(b.dataset.tool); b.disabled = !ok; b.title = t(b.dataset.tool); b.setAttribute('aria-label', t(b.dataset.tool)); }
@@ -4906,6 +4944,8 @@ function openSettings(from) {
   G.settingsFrom = from; $('sMaster').value = SET.master; $('sMusic').value = SET.music; $('sSfx').value = SET.sfx;
   for (const b of $('segLang').children) b.classList.toggle('on', b.dataset.v === SET.lang);
   for (const b of $('segQ').children) b.classList.toggle('on', b.dataset.v === SET.quality);
+  for (const b of $('segGuide').children) b.classList.toggle('on', (b.dataset.v === '1') === !!SET.guide);
+  for (const b of $('segCb').children) b.classList.toggle('on', (b.dataset.v === '1') === !!SET.cbLabels);
   showOverlay('settings');
 }
 function closeSettings() { saveSettings(); showOverlay(G.settingsFrom === 'pause' ? 'pause' : 'title'); if (G.settingsFrom === 'title') refreshTitle(); }
@@ -5230,7 +5270,7 @@ function badgeList() {
 }
 function openNews() {
   $('newsVer').textContent = APP_VERSION + ' · ' + APP_DATE[SET.lang];
-  $('newsList').innerHTML = [1, 2, 3, 4].map(n => `<li>${t('news' + n)}</li>`).join('');
+  $('newsList').innerHTML = [5, 1, 2, 3, 4].map(n => `<li>${t('news' + n)}</li>`).join('');
   const bl = badgeList(); $('badgeCount').textContent = `${bl.filter(b => b[1]).length}/${bl.length}`;
   $('badgeList').innerHTML = bl.map(([k, on]) => `<li class="badge${on ? ' on' : ''}"><span class="bd" aria-hidden="true">${on ? '\u2713' : ''}</span><span><b>${t(k)}</b>${t(k + 'D')}</span></li>`).join('');
   showOverlay('news'); $('news').scrollTop = 0;
@@ -5280,6 +5320,15 @@ $('sSfx').addEventListener('input', e => { SET.sfx = +e.target.value; applyVolum
 $('sSfx').addEventListener('change', () => sfxDrip(30));
 for (const b of $('segLang').children) b.addEventListener('click', () => setLang(b.dataset.v));
 for (const b of $('segQ').children) b.addEventListener('click', () => { sfxClick(); setQuality(b.dataset.v); });
+for (const b of $('segGuide').children) b.addEventListener('click', () => {
+  SET.guide = b.dataset.v === '1'; saveSettings(); sfxClick();
+  for (const x of $('segGuide').children) x.classList.toggle('on', x === b);
+});
+for (const b of $('segCb').children) b.addEventListener('click', () => {
+  SET.cbLabels = b.dataset.v === '1'; saveSettings(); sfxClick();
+  for (const x of $('segCb').children) x.classList.toggle('on', x === b);
+  if (G.state === 'play' && (G.free || G.L)) { buildSwatches(); setColour(G.colour, true); } // settings opened from the pause card: refresh the open tray
+});
 $('bFull').addEventListener('click', toggleFullscreen);
 $('bDaily').addEventListener('click', () => { bootAudio(); sfxClick(); startDaily(); });
 $('bA11y').addEventListener('click', () => { sfxClick(); if (ARENA) ARENA.openSettings(); });
