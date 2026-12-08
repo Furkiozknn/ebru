@@ -1,5 +1,21 @@
 # Değişiklik günlüğü
 
+## v2.2 · Aralık 2026
+
+Kararlılık, erişilebilirlik ve yaratıcı dışa aktarım güncellemesi. Oyun dengesi, kayıt anahtarları (`arena.ebru.*`) ve mevcut kayıtlar değişmedi.
+
+### Yenilikler
+- **PNG indirme:** Sonuç ekranından (düz ebru veya ciltli kitap kapağı), Tek Nefes baskı ekranından ve büyük önizleme penceresinden ebrular doğrudan PNG olarak indirilebilir.
+- **Galeri ve Galeri Duvarı büyük önizleme:** Galeri ve duvardaki kâğıtlara tıklayarak (veya klavyede `Enter`/`Space` ile) büyük önizleme açılabilir ve PNG indirilebilir.
+
+### Düzeltmeler ve İyileştirmeler
+- **Pencere ve klavye kararlılığı:** `Ctrl`/`Alt`/`Meta` kısayolları artık tarayıcıya bırakılır; herhangi bir pencere açıkken arka plan oyun tuşları kilitlenir; `Esc` tüm pencereleri (Ayarlar, Galeri, Duvar, Yenilikler, Ders Haritası, Duraklatma, Büyük Önizleme) düzgün kapatır.
+- **Galeri ciltleme indeksi:** Galeriden bir kâğıt silindiğinde son kaydedilen kâğıt indeksi güncellenir; yanlış kâğıdı ciltleme hatası giderildi.
+- **Gerçek Düşük kalite ve sahne temizliği:** Ayarlar'dan Düşük kaliteye geçildiğinde (ve düşük kalite başlangıcında) post-processing/bloom kapatılır; `arka.webp` arkasında kalan ölü sahne parçaları gizlenir ve açılış dokuları temizlenir.
+- **Mobil ve dokunmatik:** Telefonda üst HUD 2 satıra indirildi; bildirim konumu dinamik üst çubuk yüksekliğine bağlandı; canlı eleştiri dar ekranda satır kaydırır; dokunmatik basılı tutma zamanlaması tek zaman tabanına (`performance.now()`) alındı.
+- **Erişilebilirlik:** `viewport` yakınlaştırma kilidi kaldırıldı; Arena yazı ölçeği (`--arena-text-scale`) ve otomatik duraklatma (`autoPause`) ayarları oyuna bağlandı; tüm pencerelere `role="dialog" aria-modal="true"`, odak tuzağı ve odak dönüşü eklendi.
+- **Teknik düzeltmeler:** Logo SVG ID çakışması giderildi; `?noassets` bayrağı statik HTML karakter görsellerini de atlar; galeri yüklemesine `data:image/` doğrulaması ve `?debug` hata çıktısına HTML kaçışı eklendi; `og:image` / `twitter:image` güncel 3D kapak görseline (`docs/card-3d.jpg`) yönlendirildi.
+
 ## v2.1 · Kasım 2026
 
 Bakım güncellemesi. Oynanış, kayıt anahtarları (`arena.ebru.*`) ve adresler değişmedi; eski kayıtlar olduğu gibi açılır.

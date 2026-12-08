@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ebru: kitreli suda boya bulmacası</title>
 <meta name="arena-game" content="ebru">
 <meta name="description" content="Kitreli suda boya serp, bizle çiz, taraklı desen çek: 3D geleneksel Türk ebrusu bulmacası. 18 ders, günlük meydan okuma, tek nefes kipi. Tarayıcıda, kurulumsuz.">
@@ -13,13 +13,11 @@
 <meta property="og:site_name" content="Claude Game Arena">
 <meta property="og:image:alt" content="Ebru: ahşap bir teknede kitreli suya serpilmiş renkli boyalar">
 <meta property="og:url" content="https://furkiozknn.github.io/ebru/">
-<meta property="og:image" content="https://furkiozknn.github.io/ebru/docs/card.jpg">
-<meta property="og:image:width" content="960">
-<meta property="og:image:height" content="540">
+<meta property="og:image" content="https://furkiozknn.github.io/ebru/docs/card-3d.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ebru: kitreli suda boya bulmacası">
 <meta name="twitter:description" content="Kitreli suda boya serp, bizle çiz, taraklı desen çek: 3D geleneksel Türk ebrusu bulmacası. 18 ders, günlük meydan okuma, tek nefes kipi. Tarayıcıda, kurulumsuz.">
-<meta name="twitter:image" content="https://furkiozknn.github.io/ebru/docs/card.jpg">
+<meta name="twitter:image" content="https://furkiozknn.github.io/ebru/docs/card-3d.jpg">
 <meta name="theme-color" content="#120D0A">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23120D0A'/%3E%3Cpath d='M4 18c14-8 22 8 56 0v8c-34 8-42-8-56 0z' fill='%231E6FB8'/%3E%3Cpath d='M4 36c14-8 22 8 56 0v8c-34 8-42-8-56 0z' fill='%23E8912D'/%3E%3Cpath d='M32 6c8 6 10 14 0 24-10-10-8-18 0-24z' fill='%23A8321D'/%3E%3Crect x='30.5' y='28' width='3' height='28' fill='%235C6B4F'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://furkiozknn.github.io/ebru/">
@@ -1411,7 +1409,7 @@ input[type=range] {
   }
 }
 /* the same rule when "Reduce motion" is on in the Arena accessibility panel (html[data-arena-reduced-motion]) */
-html[data-arena-reduced-motion] :is(.sealchip:not(.off) .seal, .pulse, .pressbox .sheetimg.reveal, .pressbox .pstamp.reveal) {
+html[data-arena-reduced-motion] :is(.sealchip:not(.off) .seal, .pulse, .lay.pulse, .tbtn.pulse, .sw.pulse, .ibtn.pulse, .cbtn.pulse, .pressbox .sheetimg.reveal, .pressbox .pstamp.reveal) {
   animation: none !important;
 }
 #title .daily small { font-weight: 500; opacity: 0.8; }
@@ -1489,6 +1487,36 @@ html, body { background: #E9D6B8; }
 #map .panel > .row.end { position: sticky; bottom: -24px; margin: 12px -28px -24px; padding: 10px 28px 14px; z-index: 2;
   background: linear-gradient(180deg, rgba(242, 216, 167, 0.9), #EBD3A6 40%); border-top: 1px solid rgba(138, 90, 50, 0.3); border-radius: 0 0 18px 18px; }
 @media (max-height: 440px) { .title .fig3d.usta, #ending .fig3d.usta { height: 64px; } .title .fig3d.kedi, #ending .fig3d.kedi { height: 46px; top: 12px; } }
+/* v2.2: accessibility text scaling, compact 2-row phone HUD, gallery/wall lightbox */
+.panel { font-size: calc(16px * var(--arena-text-scale, 1)); }
+.btn { font-size: calc(16px * var(--arena-text-scale, 1)); }
+.title .sub { font-size: calc(16.5px * var(--arena-text-scale, 1)); }
+.title .how, .note { font-size: calc(14.5px * var(--arena-text-scale, 1)); }
+.coach .note, .crit, .newslist { font-size: calc(14px * var(--arena-text-scale, 1)); }
+.coach .tip, .fact, .chc p, .cap { font-size: calc(13.5px * var(--arena-text-scale, 1)); }
+.toast, label.sl, .lbl, .empty { font-size: calc(15px * var(--arena-text-scale, 1)); }
+.badge, .kv span { font-size: calc(13px * var(--arena-text-scale, 1)); }
+@media (max-width: 760px) {
+  .toasts { top: calc(var(--hudb, 122px) + 8px); }
+  .crit { white-space: normal; line-height: 1.3; max-width: calc(100vw - 24px); }
+}
+@media (max-width: 520px) {
+  .topbar { left: 6px; right: 6px; padding: 5px 6px; gap: 5px 4px; }
+  .brand { gap: 0; }
+  .brand .logo-s { display: none; }
+  .brand .hudyuz { width: 28px; height: 28px; }
+  .brand .hudyuz.kedi { margin-left: -10px; }
+  .acts { gap: 2px; }
+  .ibtn { width: 37px; min-width: 37px; height: 42px; min-height: 42px; font-size: 12.5px; }
+  .ibtn i[data-icon] { width: 20px; height: 20px; }
+}
+.galgrid img { cursor: zoom-in; }
+.galgrid img:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.toasts { z-index: 55; }
+#lightbox { z-index: 40; }
+#lightbox .panel { width: min(94vw, 680px); text-align: center; }
+#lightbox .lbimg { width: 100%; max-height: 62vh; object-fit: contain; border-radius: 4px; background: #E9E2CF; display: block; margin: 0 auto 10px; box-shadow: 0 0 0 6px var(--paper), 0 0 0 7px var(--walnut), 0 12px 28px rgba(0,0,0,0.45); }
+#lightbox .lbcap { margin: 0 0 12px; font-size: calc(14px * var(--arena-text-scale, 1)); color: var(--ink2); font-style: italic; }
 </style>
 <script>/*ARENA-KIT:BEGIN v1.3.2 sha256:ce77e23fab7c*/
 /* ARENA-KIT v1 — shared layer for the 21 Claude Game Arena games.
@@ -2681,7 +2709,7 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test,
 
 <!-- HUD -->
 <div id="hud" class="topbar glass" hidden>
-  <div class="brand"><span class="logo-s"></span><span>Ebru</span><img class="yuz hudyuz" src="assets/3d/usta-yuz.webp" alt="" aria-hidden="true" width="160" height="160"><img class="yuz hudyuz kedi" src="assets/3d/kedi-yuz.webp" alt="" aria-hidden="true" width="128" height="128"></div>
+  <div class="brand"><span class="logo-s"></span><span>Ebru</span><img class="yuz hudyuz" data-asset="assets/3d/usta-yuz.webp" alt="" aria-hidden="true" width="160" height="160"><img class="yuz hudyuz kedi" data-asset="assets/3d/kedi-yuz.webp" alt="" aria-hidden="true" width="128" height="128"></div>
   <div class="stats">
     <span class="lsn" id="hLesson"></span>
     <span class="mwrap" id="hMatchWrap"><span data-t="match"></span> <b id="hMatch">0%</b><span class="mbar"><i id="hMatchBar"></i><em></em></span></span>
@@ -2723,7 +2751,7 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test,
 <div id="crit" class="crit glass" hidden></div>
 <!-- the master's note, shown over the tray at the start of a lesson and faded at the first stroke -->
 <div id="coach" class="coach glass" hidden>
-  <h3 class="serif"><img class="yuz" src="assets/3d/usta-yuz.webp" alt="" aria-hidden="true" width="160" height="160"><span id="coTitle"></span></h3>
+  <h3 class="serif"><img class="yuz" data-asset="assets/3d/usta-yuz.webp" alt="" aria-hidden="true" width="160" height="160"><span id="coTitle"></span></h3>
   <div class="note" id="coNote"></div>
   <div class="chips" id="coChips"></div>
   <p class="tip" id="coTip"></p>
@@ -2733,8 +2761,8 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test,
 <!-- Title -->
 <div id="title" class="overlay">
   <div class="panel glass title">
-    <img class="fig3d usta" src="assets/3d/usta-selam.webp" alt="" aria-hidden="true" width="358" height="520">
-    <img class="fig3d kedi" src="assets/3d/kedi-bakiyor.webp" alt="" aria-hidden="true" width="386" height="300">
+    <img class="fig3d usta" data-asset="assets/3d/usta-selam.webp" alt="" aria-hidden="true" width="358" height="520">
+    <img class="fig3d kedi" data-asset="assets/3d/kedi-bakiyor.webp" alt="" aria-hidden="true" width="386" height="300">
     <div class="logo" id="logoBig"></div>
     <h1 class="serif">Ebru</h1>
     <p class="sub" data-t="subtitle"></p>
@@ -2757,14 +2785,14 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test,
     <p class="rankline" id="rankLine"></p>
     <p class="fact" id="factLine"></p>
     <p class="footer">Claude Game Arena · <a href="https://github.com/Furkiozknn" target="_blank" rel="noopener">built by Claude Fable 5.1</a></p>
-    <p class="footer2"><button type="button" id="bNews"><span id="newsTag">v2.1 · Kasım 2026</span>&nbsp;·&nbsp;<span data-t="newsBtn"></span></button><a id="aHub" href="https://furkiozknn.github.io/" target="_blank" rel="noopener" data-t="moreGames"></a></p>
+    <p class="footer2"><button type="button" id="bNews"><span id="newsTag">v2.2 · Aralık 2026</span>&nbsp;·&nbsp;<span data-t="newsBtn"></span></button><a id="aHub" href="https://furkiozknn.github.io/" target="_blank" rel="noopener" data-t="moreGames"></a></p>
   </div>
 </div>
 
 <!-- Chapter map -->
 <div id="map" class="overlay" hidden>
-  <div class="panel glass wide">
-    <div class="rhead"><img class="yuz" src="assets/3d/usta-yuz.webp" alt="" aria-hidden="true" width="160" height="160"><h2 class="serif" data-t="lessons"></h2><span class="stars" id="mapStars"></span></div>
+  <div class="panel glass wide" role="dialog" aria-modal="true" aria-labelledby="mapH">
+    <div class="rhead"><img class="yuz" data-asset="assets/3d/usta-yuz.webp" alt="" aria-hidden="true" width="160" height="160"><h2 class="serif" id="mapH" data-t="lessons"></h2><span class="stars" id="mapStars"></span></div>
     <div class="chcards" id="chcards"></div>
     <div class="row end" style="margin-top:12px">
       <button class="btn" id="bMapFree"><i data-icon="brush"></i><span data-t="free"></span></button>
@@ -2775,8 +2803,8 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test,
 
 <!-- Pause -->
 <div id="pause" class="overlay" hidden>
-  <div class="panel glass col">
-    <h2 class="serif" data-t="paused"></h2>
+  <div class="panel glass col" role="dialog" aria-modal="true" aria-labelledby="pauseH">
+    <h2 class="serif" id="pauseH" data-t="paused"></h2>
     <button class="btn primary w" id="bResume"><span data-t="resume"></span></button>
     <button class="btn w" id="bRestart"><span data-t="restart"></span></button>
     <button class="btn w" id="bPMap"><span data-t="lessons"></span></button>
@@ -2787,8 +2815,8 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test,
 
 <!-- Settings -->
 <div id="settings" class="overlay" hidden>
-  <div class="panel glass col">
-    <h2 class="serif" data-t="settings"></h2>
+  <div class="panel glass col" role="dialog" aria-modal="true" aria-labelledby="setH">
+    <h2 class="serif" id="setH" data-t="settings"></h2>
     <label class="sl"><span data-t="master"></span><input type="range" id="sMaster" min="0" max="1" step="0.05"></label>
     <label class="sl"><span data-t="music"></span><input type="range" id="sMusic" min="0" max="1" step="0.05"></label>
     <label class="sl"><span data-t="effects"></span><input type="range" id="sSfx" min="0" max="1" step="0.05"></label>
@@ -2813,7 +2841,7 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test,
 
 <!-- Result -->
 <div id="result" class="overlay" hidden>
-  <div class="panel glass wide">
+  <div class="panel glass wide" role="dialog" aria-modal="true" aria-labelledby="rTitle">
     <div class="rhead"><h2 class="serif" id="rTitle"></h2><div class="bigstars" id="rStars"></div><img class="cat" id="rCat" alt="" hidden></div>
     <p class="rec" id="rRec" hidden></p>
     <p class="rec" id="rDaily" hidden></p>
@@ -2826,6 +2854,7 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test,
     <div class="row" id="rSealRow" style="margin:8px 0"></div>
     <p class="fact" id="rFact"></p>
     <div class="row end">
+      <button class="btn" id="bRDownload"><i data-icon="download"></i><span data-t="download"></span></button>
       <button class="btn" id="bRShare"><i data-icon="share"></i><span data-t="share"></span></button>
       <button class="btn" id="bBind"><i data-icon="bind"></i><span data-t="bind"></span></button>
       <button class="btn" id="bRMap"><span data-t="lessons"></span></button>
@@ -2837,8 +2866,8 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test,
 
 <!-- Gallery -->
 <div id="gallery" class="overlay" hidden>
-  <div class="panel glass wide">
-    <div class="rhead"><h2 class="serif" data-t="gallery"></h2><span id="galCount" style="color:var(--ink2);font-size:13px"></span></div>
+  <div class="panel glass wide" role="dialog" aria-modal="true" aria-labelledby="galH">
+    <div class="rhead"><h2 class="serif" id="galH" data-t="gallery"></h2><span id="galCount" style="color:var(--ink2);font-size:13px"></span></div>
     <div class="galgrid" id="galGrid"></div>
     <p class="empty" id="galEmpty" data-t="galEmpty"></p>
     <div class="row end" style="margin-top:12px"><button class="btn primary" id="bGalBack"><span data-t="back"></span></button></div>
@@ -2847,12 +2876,13 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test,
 
 <!-- Tek Nefes: the pressed print -->
 <div id="press" class="overlay" hidden>
-  <div class="panel glass wide">
+  <div class="panel glass wide" role="dialog" aria-modal="true" aria-labelledby="pTitle">
     <div class="rhead"><h2 class="serif" id="pTitle"></h2></div>
     <div class="pressbox"><canvas class="sheetimg" id="pSheet" width="512" height="384"></canvas><span class="pstamp" id="pStamp"></span></div>
     <div class="kv" id="pKv"></div>
     <div class="row end" style="margin-top:8px">
       <a class="btn" id="aPOther" href="https://furkiozknn.github.io/" target="_blank" rel="noopener"><span data-t="another"></span></a>
+      <button class="btn" id="bPDownload"><i data-icon="download"></i><span data-t="download"></span></button>
       <button class="btn" id="bPShare"><i data-icon="share"></i><span data-t="share"></span></button>
       <button class="btn" id="bPWall"><i data-icon="wall"></i><span data-t="wall"></span></button>
       <button class="btn" id="bPHome"><span data-t="mainMenu"></span></button>
@@ -2863,8 +2893,8 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test,
 
 <!-- Tek Nefes: the gallery wall (last 12 prints) -->
 <div id="wall" class="overlay" hidden>
-  <div class="panel glass wide">
-    <div class="rhead"><h2 class="serif" data-t="wall"></h2><span id="wallCount" style="color:var(--ink2);font-size:13px"></span></div>
+  <div class="panel glass wide" role="dialog" aria-modal="true" aria-labelledby="wallH">
+    <div class="rhead"><h2 class="serif" id="wallH" data-t="wall"></h2><span id="wallCount" style="color:var(--ink2);font-size:13px"></span></div>
     <div class="galgrid" id="wallGrid"></div>
     <p class="empty" id="wallEmpty" data-t="wallEmpty"></p>
     <div class="row end" style="margin-top:12px">
@@ -2876,11 +2906,11 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test,
 
 <!-- Ending -->
 <div id="ending" class="overlay" hidden>
-  <div class="panel glass title">
-    <img class="fig3d usta" src="assets/3d/usta-kagit.webp" alt="" aria-hidden="true" width="341" height="560">
-    <img class="fig3d kedi" src="assets/3d/kedi-kutlama.webp" alt="" aria-hidden="true" width="308" height="360">
+  <div class="panel glass title" role="dialog" aria-modal="true" aria-labelledby="endH">
+    <img class="fig3d usta" data-asset="assets/3d/usta-kagit.webp" alt="" aria-hidden="true" width="341" height="560">
+    <img class="fig3d kedi" data-asset="assets/3d/kedi-kutlama.webp" alt="" aria-hidden="true" width="308" height="360">
     <div class="logo" id="logoEnd"></div>
-    <h2 class="serif" data-t="endTitle" style="font-size:30px"></h2>
+    <h2 class="serif" id="endH" data-t="endTitle" style="font-size:30px"></h2>
     <p class="sub" data-t="endSub"></p>
     <p class="rankline" id="eRank"></p>
     <div class="kv" id="eKv"></div>
@@ -2889,6 +2919,19 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test,
       <button class="btn w" id="bEShare"><i data-icon="share"></i><span data-t="share"></span></button>
       <a class="btn w" id="aEOther" href="https://furkiozknn.github.io/" target="_blank" rel="noopener"><span data-t="another"></span></a>
       <button class="btn w" id="bEMenu"><span data-t="mainMenu"></span></button>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox (gallery / wall full preview) -->
+<div id="lightbox" class="overlay" hidden>
+  <div class="panel glass" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <div class="rhead"><h2 class="serif" id="lbTitle"></h2></div>
+    <img class="lbimg" id="lbImg" alt="">
+    <p class="lbcap" id="lbCap" hidden></p>
+    <div class="row end">
+      <button class="btn" id="bLbDownload"><i data-icon="download"></i><span data-t="download"></span></button>
+      <button class="btn primary" id="bLbClose"><span data-t="close"></span></button>
     </div>
   </div>
 </div>
@@ -2909,11 +2952,19 @@ window.EBRU_FACTS = [
   { tr: 'Temel beceri için en az iki yıl gerekir; usta-çırak yoluyla aktarılır, yaş, cinsiyet ya da köken engeli yoktur.', en: 'The basic skill takes at least two years, passed from master to apprentice, with no barrier of age, gender or origin.' },
 ];
 (function () {
-  const q = new URLSearchParams(location.search).get('lang');
+  const qs = new URLSearchParams(location.search);
+  const q = qs.get('lang');
   const tr = q ? q === 'tr' : /^tr/i.test(navigator.language || '');
   document.getElementById('loadmsg').textContent = tr ? 'Yükleniyor… 0/18' : 'Loading… 0/18';
   const f = window.EBRU_FACTS[Math.floor(Date.now() / 60000) % window.EBRU_FACTS.length];
   document.getElementById('factLine').innerHTML = '<b>' + (tr ? 'Biliyor muydun?' : 'Did you know?') + '</b> ' + (tr ? f.tr : f.en);
+  // Honour ?noassets for static HTML character renders as well; hide gracefully on load failure
+  const noA = qs.has('noassets');
+  document.querySelectorAll('img[data-asset]').forEach(im => {
+    if (noA) { im.hidden = true; return; }
+    im.onerror = () => { im.hidden = true; };
+    im.src = im.dataset.asset;
+  });
 })();
 </script>
 
@@ -2938,7 +2989,7 @@ const ARENA_URL = 'https://furkiozknn.github.io/ebru/';
 // first frame and skipped with ?noassets (or on file://, where WebGL cannot read a local image).
 const ASSETS = { used: !FLAG.noassets, loaded: [], failed: [], skipped: FLAG.noassets, note: 'stil-3d webp renders (characters, back wall) only, everything else procedural' };
 const KEY = 'arena.ebru.';
-const APP_VERSION = 'v2.1', APP_DATE = { tr: 'Kasım 2026', en: 'November 2026' };
+const APP_VERSION = 'v2.2', APP_DATE = { tr: 'Aralık 2026', en: 'December 2026' };
 function load(k, def) { try { const v = localStorage.getItem(KEY + k); return v ? Object.assign(def, JSON.parse(v)) : def; } catch (e) { return def; } }
 function store(k, v) { if (FLAG.nosave || FLAG.auto) return; try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
 const isPhone = matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 820;
@@ -2953,7 +3004,11 @@ if (FLAG.auto || FLAG.nosave) { PROG.stars = []; PROG.cur = 0; PROG.seals = []; 
 let GALLERY = [], BOUND = []; // BOUND[i] = 1 when gallery sheet i is bound into a book cover (v2 key arena.ebru.bound)
 try { const g = localStorage.getItem(KEY + 'gallery'); GALLERY = g ? JSON.parse(g) : []; if (!Array.isArray(GALLERY)) GALLERY = []; } catch (e) { GALLERY = []; }
 try { const b = localStorage.getItem(KEY + 'bound'); BOUND = b ? JSON.parse(b) : []; if (!Array.isArray(BOUND)) BOUND = []; } catch (e) { BOUND = []; }
-BOUND.length = GALLERY.length; for (let i = 0; i < BOUND.length; i++) BOUND[i] = BOUND[i] ? 1 : 0;
+{
+  const gOk = [], bOk = [];
+  for (let i = 0; i < GALLERY.length; i++) if (typeof GALLERY[i] === 'string' && GALLERY[i].startsWith('data:image/')) { gOk.push(GALLERY[i]); bOk.push(BOUND[i] ? 1 : 0); }
+  GALLERY = gOk; BOUND = bOk;
+}
 function saveSettings() { store('settings', SET); }
 function saveProg() { store('save', PROG); }
 function saveGallery() { store('gallery', GALLERY); store('bound', BOUND); }
@@ -3022,8 +3077,11 @@ const I18N = {
     dailyNote: 'Günlük derste yıldız ve mühür ders haritasına yazılmaz.', share: 'Paylaş', another: 'Başka oyun', a11y: 'Erişilebilirlik',
     shareLesson: 'Ders {n} · %{m} uyum · {s}/3 yıldız', shareDaily: 'Günün Meydan Okuması {d} · seri {s}', shareNefes: 'Tek Nefes · {b}/{m} nefes · {sec} sn',
     newsBtn: 'Yenilikler', moreGames: 'Diğer oyunlar', newsTitle: 'Yenilikler', badgesTitle: 'Rozetler',
-    news1: 'Yeni pencere: sürüm notları ve rozet koleksiyonu.', news2: 'Rozetler kayıtlı ilerlemenden hesaplanır; eski kayıtlarla da çalışır.',
-    news3: 'Telefonda ustanın notu artık boya adının üstüne binmiyor.', news4: 'Ana ekranda “Diğer oyunlar” bağlantısı; sayfa bilgileri Türkçeleşti, simge ve 404 sayfası eklendi.',
+    news1: 'PNG indirme ve büyük önizleme: biten ebrunu, kitap kapağını ve galeri/duvar baskılarını PNG olarak indir; galeri ve duvardaki kâğıtlara tıklayıp büyüt.',
+    news2: 'Klavye ve pencere kararlılığı: tüm pencerelerde Esc ile kapatma, pencere açıkken arka plan tuş kilidi ve Ctrl/Alt/Meta tarayıcı kısayol koruması.',
+    news3: 'Gerçek Düşük kalite ve kompakt mobil üst çubuk: düşük kalitede post-processing kapanır; telefonda üst çubuk iki satıra sığar.',
+    news4: 'Erişilebilirlik uyumu: yazı ölçeği ve otomatik duraklatma ayarları oyuna bağlandı; tüm pencerelere dialog ve odak yönetimi eklendi.',
+    download: 'PNG indir', downloaded: 'PNG indirildi', downloadFail: 'PNG indirilemedi', close: 'Kapat', zoomHint: 'Büyütmek için tıkla',
     bdFirst: 'İlk kâğıt', bdFirstD: 'Bir dersi çöz', bdCh1: 'Temel usta', bdCh1D: '1. bölümü bitir', bdCh2: 'Tarak ustası', bdCh2D: '2. bölümü bitir', bdCh3: 'Çiçek ustası', bdCh3D: '3. bölümü bitir',
     bdSeal: 'Mühürlü', bdSealD: '3 usta mührü', bdGal: 'Koleksiyoncu', bdGalD: 'Galeride 5 sayfa', bdBind: 'Ciltçi', bdBindD: 'Bir sayfayı ciltle', bdBreath: 'Tek nefes', bdBreathD: 'Duvara bir baskı as', bdStreak: 'Düzenli', bdStreakD: '3 günlük meydan okuma serisi',
     shareEnd: '18/18 ders · {s}/54 yıldız · {n}/18 mühür', badgeFirst: 'İlk ebru', badgeSeal: 'İlk usta mührü', badgeAll: 'Ebru ustası',
@@ -3072,8 +3130,11 @@ const I18N = {
     dailyNote: 'Stars and seals from the daily lesson do not go on the lesson map.', share: 'Share', another: 'Another game', a11y: 'Accessibility',
     shareLesson: 'Lesson {n} · {m}% match · {s}/3 stars', shareDaily: 'Daily challenge {d} · streak {s}', shareNefes: 'One Breath · {b}/{m} breaths · {sec} s',
     newsBtn: 'What\'s new', moreGames: 'More games', newsTitle: 'What\'s new', badgesTitle: 'Badges',
-    news1: 'New window: release notes and a badge collection.', news2: 'Badges are computed from your saved progress, so old saves work too.',
-    news3: 'On phones the master\'s note no longer overlaps the pigment name.', news4: 'A “More games” link on the title screen; page info is now Turkish, with an icon and a 404 page.',
+    news1: 'PNG download & large preview: save finished sheets, book covers and wall prints as PNG; click any gallery or wall print to enlarge.',
+    news2: 'Keyboard & overlay fixes: Esc closes every window, background hotkeys lock while an overlay is open, and Ctrl/Alt/Meta browser shortcuts are preserved.',
+    news3: 'True Low quality & compact phone HUD: post-processing turns off on Low quality; the phone top bar now fits in two rows.',
+    news4: 'Accessibility wiring: text scale and auto-pause settings now apply to the game, with dialog semantics and focus handling on every modal.',
+    download: 'Save PNG', downloaded: 'PNG saved', downloadFail: 'Could not save PNG', close: 'Close', zoomHint: 'Click to enlarge',
     bdFirst: 'First sheet', bdFirstD: 'Solve a lesson', bdCh1: 'Basics master', bdCh1D: 'Finish chapter 1', bdCh2: 'Comb master', bdCh2D: 'Finish chapter 2', bdCh3: 'Flower master', bdCh3D: 'Finish chapter 3',
     bdSeal: 'Sealed', bdSealD: '3 master seals', bdGal: 'Collector', bdGalD: '5 sheets in the gallery', bdBind: 'Bookbinder', bdBindD: 'Bind a sheet', bdBreath: 'One breath', bdBreathD: 'Hang a print on the wall', bdStreak: 'Regular', bdStreakD: '3-day daily streak',
     shareEnd: '18/18 lessons · {s}/54 stars · {n}/18 seals', badgeFirst: 'First ebru', badgeSeal: 'First master\'s seal', badgeAll: 'Ebru master',
@@ -3110,6 +3171,7 @@ const ICON = {
   // Tek Nefes: a breath leaving the lips in three strokes; the gallery wall: three framed prints on a nail line
   breath: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9h10a3 3 0 1 0-3-3"/><path d="M3 13h14a3 3 0 1 1-3 3"/><path d="M3 17h6"/><circle cx="20" cy="9" r="1" fill="currentColor"/></svg>',
   share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></svg>',
+  download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>',
   sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>',
   wall: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 5h20"/><rect x="3" y="8" width="5" height="7"/><rect x="9.5" y="8" width="5" height="9"/><rect x="16" y="8" width="5" height="6"/><circle cx="12" cy="12.5" r="1" fill="currentColor"/></svg>',
   // the master's seal: red wax disc with fine pierced ring and calligraphic tulip
@@ -3142,13 +3204,20 @@ const LOGO = `<svg viewBox="0 0 120 120" aria-hidden="true">
   <circle cx="60" cy="36" r="1.8" fill="#F2D8A7"/>
 </g>
 </svg>`;
+const makeLogo = id => LOGO.replace(/lg-clip/g, 'lg-clip-' + id).replace(/lg-glow/g, 'lg-glow-' + id);
 
 // ---------------------------------------------------------------------------
 // Audio: everything synthesised with Web Audio
 // ---------------------------------------------------------------------------
 const AUD = { ctx: null, master: null, music: null, sfx: null, started: false, swish: null, swishGain: null, nextBar: 0, bar: 0, timer: null, noise: null };
+const autoPauseOn = () => !ARENA || !ARENA.settings || ARENA.settings.autoPause !== false;
+function syncMusicTimer() {
+  const want = !!(AUD.ctx && SET.musicOn && (!document.hidden || !autoPauseOn()));
+  if (want && !AUD.timer) { AUD.nextBar = AUD.ctx.currentTime + 0.1; AUD.timer = setInterval(musicTick, 400); }
+  else if (!want && AUD.timer) { clearInterval(AUD.timer); AUD.timer = null; }
+}
 function bootAudio() {
-  if (AUD.ctx) { if (AUD.ctx.state === 'suspended') AUD.ctx.resume().catch(() => {}); return; }
+  if (AUD.ctx) { if (AUD.ctx.state === 'suspended') AUD.ctx.resume().catch(() => {}); syncMusicTimer(); return; }
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
   const ctx = new AC(); AUD.ctx = ctx;
   AUD.master = ctx.createGain(); AUD.master.connect(ctx.destination);
@@ -3160,7 +3229,7 @@ function bootAudio() {
   AUD.noise = nb;
   applyVolumes();
   AUD.nextBar = ctx.currentTime + 0.1; AUD.bar = 0;
-  AUD.timer = setInterval(musicTick, 400);
+  syncMusicTimer();
   AUD.started = true;
 }
 function applyVolumes() {
@@ -3275,7 +3344,7 @@ function drone(ts, dur) {
   o.connect(g).connect(AUD.music); o.start(ts); o.stop(ts + dur + 0.1);
 }
 function musicTick() {
-  if (!AUD.ctx || !SET.musicOn || document.hidden) return;
+  if (!AUD.ctx || !SET.musicOn || (document.hidden && autoPauseOn())) return;
   const c = AUD.ctx; const BAR = 60 / 54 * 4;
   // Clamp nextBar ahead of currentTime so returning from a hidden tab never schedules a burst of overlapping bars
   if (AUD.nextBar < c.currentTime) AUD.nextBar = c.currentTime + 0.1;
@@ -4046,7 +4115,7 @@ const DECOR = (() => {
   recipeRng = mulberry(31); const d = marbleCanvas([BR(1, zig(3, 120, SH - 120)), BR(2, zig(3, 200, SH - 60, SW - 50, 50)), BIZ(zig(6, 70, SH - 70)), BIG(0, 512, 384), BIZ(line([512, 500], [512, 180])), BIZ(line([440, 420], [455, 280])), BIZ(line([584, 420], [569, 280]))]);
   return [a, b, c, d];
 })();
-{ const t = new THREE.CanvasTexture(DECOR[3]); t.colorSpace = THREE.SRGBColorSpace; framedSheet.material.map = t; framedSheet.material.needsUpdate = true; }
+{ const t = new THREE.CanvasTexture(DECOR[3]); t.colorSpace = THREE.SRGBColorSpace; if (framedSheet.material.map) framedSheet.material.map.dispose(); framedSheet.material.map = t; framedSheet.material.needsUpdate = true; }
 DECOR.slice(0, 3).forEach((c, i) => setHangingTexture(i, c));
 // the UI's paper: a light (hafif) marbled ground under every panel and a stronger band for edges, both drawn by the
 // simulation; the tool tray's walnut comes from the wood canvas. Set as CSS variables (data URLs).
@@ -4113,10 +4182,44 @@ const envTex = (() => {
   const t = new THREE.CanvasTexture(c); t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace; return t;
 })();
 if (!glFail) { const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromEquirectangular(envTex).texture; pm.dispose(); }
+envTex.dispose();
 scene.environmentIntensity = 0.6;
 // arena-core v2 render preset: neutral tone mapping, gentle bloom (window light, brass), vignette, grade.
-// The room keeps its own environment map; the paint render target pass is untouched.
-const FX = window.ArenaCore && !glFail ? ArenaCore.render.setup(renderer, scene, camera, { tonlama: 'neutral', pozlama: 1.08, ortam: 0, bloom: { guc: 0.3, esik: 0.85, yaricap: 0.4 }, vinyet: 0.28, grain: 0.03, renk: { doygunluk: 1.08, kontrast: 1.05 } }) : null;
+// The room keeps its own environment map; the paint render target pass is untouched. Low quality skips bloom/composer.
+const FX_OPTS = { tonlama: 'neutral', pozlama: 1.08, ortam: 0, bloom: { guc: 0.3, esik: 0.85, yaricap: 0.4 }, vinyet: 0.28, grain: 0.03, renk: { doygunluk: 1.08, kontrast: 1.05 } };
+let FX = null;
+function rebuildFX() {
+  if (!window.ArenaCore || glFail) return;
+  if (FX && FX._q === SET.quality) { FX.setSize(innerWidth, innerHeight); return; }
+  const prev = FX;
+  if (prev) {
+    prev.dispose();
+    if (!prev.composer && prev.info && prev.info.mod === 'dogrudan') {
+      let lateComposer = null, lateMod = prev.info.mod;
+      Object.defineProperty(prev, 'composer', {
+        configurable: true, get: () => lateComposer,
+        set: v => {
+          lateComposer = v;
+          if (v) {
+            prev.dispose(); lateComposer = null;
+            if (FX && FX.info && FX.info.mod !== 'composer') renderer.domElement.style.filter = `saturate(${FX_OPTS.renk.doygunluk}) contrast(${FX_OPTS.renk.kontrast})`;
+          }
+        },
+      });
+      Object.defineProperty(prev.info, 'mod', {
+        configurable: true, get: () => lateMod,
+        set: v => { lateMod = v; if (v === 'dogrudan+css') prev.dispose(); },
+      });
+    }
+    FX = null;
+  }
+  renderer.domElement.style.filter = '';
+  const opts = SET.quality === 'low' ? Object.assign({}, FX_OPTS, { bloom: false, grain: 0 }) : FX_OPTS;
+  FX = ArenaCore.render.setup(renderer, scene, camera, opts);
+  FX._q = SET.quality;
+  FX.setSize(innerWidth, innerHeight);
+}
+rebuildFX();
 
 // dust motes in the window light: soft round sprites as Points
 function softSprite() { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); const g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,245,220,1)'); g.addColorStop(0.4, 'rgba(255,245,220,0.5)'); g.addColorStop(1, 'rgba(255,245,220,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
@@ -4158,6 +4261,8 @@ function loadMascot() {
   sprite('assets/3d/arka.webp', tex => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(6.2, 6.2 * 1000 / 1792), new THREE.MeshBasicMaterial({ map: tex, fog: false, toneMapped: false }));
     m.position.set(0, 1.62, -1.5); scene.add(m); BACKDROP.mesh = m;
+    // occluded behind arka.webp (z = -1.685 and -1.70); hide to save draw calls
+    pane.visible = false; framedSheet.visible = false;
   });
 }
 function stepMascot(dt) {
@@ -4330,7 +4435,7 @@ function endStroke() {
   if (!G.stroke) return;
   const rs = G.runner.end(); swishStop(); G.strokes.push(G.stroke); G.stroke = null; G.pressing = false;
   G.dirtyTex = true; G.matchDirty = true;
-  if (G.nefes) nefesStroke(G.strokes[G.strokes.length - 1].k, rs ? rs.n : 0);
+  if (G.nefes) { G.undo.length = 0; nefesStroke(G.strokes[G.strokes.length - 1].k, rs ? rs.n : 0); }
   if (G.hint !== null) { G.hint = null; clearPulse(); }
   redrawOverlay(); updateHud();
 }
@@ -4472,7 +4577,7 @@ function nefesFinish(pressed) {
   const secs = Math.round(N.started ? NEFES.secs - N.left : 0), breaths = N.breath + (N.drop ? 1 : 0);
   G.strokes = []; G.undo = []; G.state = 'press'; hudVisible(false); $('bLay').classList.remove('pulse');
   $('pTitle').textContent = pressed ? t('pressTitle') : t('nefesEmpty');
-  const cv = $('pSheet'), stamp = $('pStamp'); cv.hidden = !pressed; stamp.hidden = !pressed;
+  const cv = $('pSheet'), stamp = $('pStamp'); cv.hidden = !pressed; stamp.hidden = !pressed; $('bPDownload').hidden = !pressed;
   if (pressed) {
     const th = document.createElement('canvas'); th.width = 160; th.height = 120; th.getContext('2d').drawImage(G.sheetCanvas, 0, 0, 160, 120);
     WALL.push({ img: th.toDataURL('image/jpeg', 0.72), at: Date.now(), b: breaths, s: secs, d: N.drops });
@@ -4492,9 +4597,14 @@ function openWall(from) {
   const loc = SET.lang === 'tr' ? 'tr-TR' : 'en-GB';
   WALL.slice().reverse().forEach((it, ri) => {
     const idx = WALL.length - 1 - ri, f = document.createElement('figure');
-    const img = document.createElement('img'); img.alt = t('nefes'); img.src = it.img; f.appendChild(img);
+    const img = document.createElement('img'); img.alt = t('nefes'); img.src = it.img;
+    img.tabIndex = 0; img.setAttribute('role', 'button'); img.title = t('zoomHint'); img.setAttribute('aria-label', t('zoomHint'));
     const cap = document.createElement('figcaption'), when = Number.isFinite(it.at) ? new Date(it.at).toLocaleDateString(loc, { day: 'numeric', month: 'short' }) + ' · ' : '';
-    cap.textContent = when + t('nefesBreath', { n: it.b | 0, m: NEFES.breaths }) + ' · ' + t('secsN', { n: it.s | 0 }); f.appendChild(cap);
+    cap.textContent = when + t('nefesBreath', { n: it.b | 0, m: NEFES.breaths }) + ' · ' + t('secsN', { n: it.s | 0 });
+    const openZoom = () => { sfxClick(); openLightbox({ title: t('nefes'), src: it.img, bound: false, caption: cap.textContent, filename: `ebru-duvar-${idx + 1}.png` }); };
+    img.addEventListener('click', openZoom);
+    img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openZoom(); } });
+    f.appendChild(img); f.appendChild(cap);
     const b = document.createElement('button'); b.innerHTML = ICON.close; b.title = t('delete'); b.setAttribute('aria-label', t('delete'));
     b.addEventListener('click', () => { WALL.splice(idx, 1); saveWall(); sfxClick(); openWall(from); }); f.appendChild(b);
     grid.appendChild(f);
@@ -4652,7 +4762,21 @@ function rankHtml() { return `<span class="seal">${ICON.seal}</span>${t('rankLin
 // Screens
 // ---------------------------------------------------------------------------
 const OVERLAYS = ['title', 'map', 'pause', 'settings', 'result', 'gallery', 'ending', 'press', 'wall', 'news'];
-function showOverlay(id) { for (const o of OVERLAYS) $(o).hidden = o !== id; if (id) { const b = $(id).querySelector('button:not([hidden]):not(:disabled)'); if (b) b.focus(); } }
+let lbState = null, lbPrevFocus = null;
+function showOverlay(id) {
+  if (!$('lightbox').hidden) { $('lightbox').hidden = true; lbState = null; lbPrevFocus = null; }
+  const wasOpen = OVERLAYS.some(o => !$(o).hidden);
+  if (id && !wasOpen) G.prevFocus = document.activeElement;
+  for (const o of OVERLAYS) $(o).hidden = o !== id;
+  if (id) {
+    const b = $(id).querySelector('button:not([hidden]):not(:disabled)') || $(id).querySelector('a.btn:not([hidden])');
+    if (b) b.focus();
+  } else {
+    const prev = G.prevFocus; G.prevFocus = null;
+    if (prev && prev.isConnected && prev.offsetParent && typeof prev.focus === 'function') prev.focus();
+    else if (G.state === 'play') canvas.focus();
+  }
+}
 // Üst panelin alt kenarı (--hudb): telefonda hedef önizlemesi panelin altına yerleşir.
 if (window.ResizeObserver) new ResizeObserver(() => { const b = $('hud').getBoundingClientRect().bottom; if (b > 0) document.documentElement.style.setProperty('--hudb', Math.round(b) + 'px'); }).observe($('hud'));
 function hudVisible(v) { $('hud').hidden = !v; $('tools').hidden = !v; $('preview').hidden = !v || G.free; if (!v) { hideCoach(); $('crit').hidden = true; } fitCamera(); }
@@ -4737,7 +4861,7 @@ function setThick(i, silent) {
 }
 // bind the sheet just saved from the free tray (toggle)
 function bindLastFree() {
-  const i = G.lastSaved; if (i < 0 || !GALLERY[i]) return;
+  const i = G.lastSaved; if (i < 0 || !GALLERY[i]) { G.lastSaved = -1; $('bBindFree').hidden = true; return; }
   BOUND[i] = BOUND[i] ? 0 : 1; saveGallery(); sfxPaper(true); $('bBindFree').classList.remove('pulse');
   toast(BOUND[i] ? t('bound') : t('saved'), 'good');
 }
@@ -4786,14 +4910,30 @@ function openSettings(from) {
 }
 function closeSettings() { saveSettings(); showOverlay(G.settingsFrom === 'pause' ? 'pause' : 'title'); if (G.settingsFrom === 'title') refreshTitle(); }
 function openGallery(from) {
+  if (from === 'play' && G.stroke) endStroke();
+  swishStop();
   G.galleryFrom = from; const grid = $('galGrid'); grid.innerHTML = '';
   $('galEmpty').hidden = GALLERY.length > 0; $('galCount').textContent = t('galCount', { n: GALLERY.length });
   GALLERY.slice().reverse().forEach((src, ri) => {
     const idx = GALLERY.length - 1 - ri; const f = document.createElement('figure');
-    const img = document.createElement('img'); img.alt = 'ebru'; f.appendChild(img);
+    const img = document.createElement('img'); img.alt = BOUND[idx] ? t('cover') : t('gallery');
+    img.tabIndex = 0; img.setAttribute('role', 'button'); img.title = t('zoomHint'); img.setAttribute('aria-label', t('zoomHint'));
+    const openZoom = () => { sfxClick(); openLightbox({ title: BOUND[idx] ? t('cover') : t('gallery'), src, bound: !!BOUND[idx], caption: '', filename: `ebru-galeri-${idx + 1}.png` }); };
+    img.addEventListener('click', openZoom);
+    img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openZoom(); } });
+    f.appendChild(img);
     if (BOUND[idx]) { const im = new Image(); im.onload = () => { img.src = bindCover(im, 256, 192).toDataURL('image/jpeg', 0.85); }; im.src = src; } else img.src = src;
     const b = document.createElement('button'); b.innerHTML = ICON.close; b.title = t('delete'); b.setAttribute('aria-label', t('delete'));
-    b.addEventListener('click', () => { GALLERY.splice(idx, 1); BOUND.splice(idx, 1); saveGallery(); sfxClick(); openGallery(from); }); f.appendChild(b);
+    b.addEventListener('click', () => {
+      GALLERY.splice(idx, 1); BOUND.splice(idx, 1);
+      if (G.lastSaved === idx) { G.lastSaved = -1; $('bBindFree').hidden = true; }
+      else if (G.lastSaved > idx) G.lastSaved--;
+      if (G.lastResult && G.lastResult.galIdx !== undefined) {
+        if (G.lastResult.galIdx === idx) G.lastResult.galIdx = undefined;
+        else if (G.lastResult.galIdx > idx) G.lastResult.galIdx--;
+      }
+      saveGallery(); sfxClick(); openGallery(from);
+    }); f.appendChild(b);
     const bb = document.createElement('button'); bb.className = 'bind' + (BOUND[idx] ? ' on' : ''); bb.innerHTML = ICON.bind; bb.title = t(BOUND[idx] ? 'unbind' : 'bind'); bb.setAttribute('aria-label', bb.title);
     bb.addEventListener('click', () => { BOUND[idx] = BOUND[idx] ? 0 : 1; saveGallery(); sfxPaper(true); openGallery(from); }); f.appendChild(bb);
     grid.appendChild(f);
@@ -4801,6 +4941,48 @@ function openGallery(from) {
   showOverlay('gallery');
 }
 function closeGallery() { if (G.galleryFrom === 'play') { showOverlay(null); } else showOverlay('title'); }
+// v2.2: client-side PNG download + large gallery/wall preview (lightbox)
+function downloadPng(srcOrCanvas, filename) {
+  try {
+    const go = url => {
+      const a = document.createElement('a'); a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      toast(t('downloaded'), 'good');
+    };
+    if (srcOrCanvas instanceof HTMLCanvasElement) { go(srcOrCanvas.toDataURL('image/png')); return; }
+    const im = new Image();
+    im.onload = () => {
+      try {
+        const c = document.createElement('canvas'); c.width = im.naturalWidth || 512; c.height = im.naturalHeight || 384;
+        c.getContext('2d').drawImage(im, 0, 0); go(c.toDataURL('image/png'));
+      } catch (e) { toast(t('downloadFail'), 'bad'); }
+    };
+    im.onerror = () => toast(t('downloadFail'), 'bad');
+    im.src = srcOrCanvas;
+  } catch (e) { toast(t('downloadFail'), 'bad'); }
+}
+function openLightbox({ title, src, bound, caption, filename }) {
+  lbPrevFocus = document.activeElement;
+  lbState = { src, bound: !!bound, filename: filename || 'ebru.png' };
+  $('lbTitle').textContent = title || 'Ebru';
+  const cap = $('lbCap'); cap.textContent = caption || ''; cap.hidden = !caption;
+  const img = $('lbImg'); img.alt = title || 'Ebru';
+  if (bound) {
+    img.style.visibility = 'hidden';
+    const im = new Image();
+    im.onload = () => { if (lbState && lbState.src === src) { img.src = bindCover(im, 640, 480).toDataURL('image/png'); img.style.visibility = ''; } };
+    im.onerror = () => { if (lbState && lbState.src === src) { img.src = src; img.style.visibility = ''; } };
+    im.src = src;
+  } else { img.style.visibility = ''; img.src = src; }
+  $('lightbox').hidden = false;
+  $('bLbClose').focus();
+}
+function closeLightbox() {
+  if ($('lightbox').hidden) return;
+  $('lightbox').hidden = true; $('lbImg').style.visibility = ''; lbState = null;
+  if (lbPrevFocus && typeof lbPrevFocus.focus === 'function' && lbPrevFocus.isConnected) lbPrevFocus.focus();
+  lbPrevFocus = null;
+}
 function showEnding() {
   G.state = 'ending'; hudVisible(false); const total = LESSONS.reduce((a, _, i) => a + (PROG.stars[i] || 0), 0);
   $('eKv').innerHTML = `<div><b>${total}/54</b><span>${t('starsLbl')}</span></div><div><b>18/18</b><span>${t('lessons')}</span></div><div><b>${sealCount()}/18</b><span>${t('seal')}</span></div>`;
@@ -4832,6 +5014,7 @@ function applyTexts() {
   if (G.free && G.state === 'play') $('hLesson').textContent = t(G.nefes ? 'nefes' : 'freeTitle');
   if (G.state === 'map') buildMap(); if (G.state === 'title') refreshTitle(); if (G.coach) { if (G.nefes) showNefesCoach(); else showCoach(false); }
   if (!$('wall').hidden) openWall(G.wallFrom);
+  if (!$('gallery').hidden) openGallery(G.galleryFrom);
   if (G.state === 'play') updateHud();
   $('galEmpty').textContent = t('galEmpty');
   const f = window.EBRU_FACTS[Math.floor(Date.now() / 60000) % window.EBRU_FACTS.length]; $('factLine').innerHTML = `<b>${t('didYouKnow')}</b> ${f[SET.lang]}`;
@@ -4839,13 +5022,13 @@ function applyTexts() {
 }
 function setLang(l) { SET.lang = l; saveSettings(); applyTexts(); for (const b of $('segLang').children) b.classList.toggle('on', b.dataset.v === l); }
 function updateSoundIcon() { const on = SET.musicOn || SET.sfxOn; $('bSound').innerHTML = on ? ICON.sound : ICON.mute; $('bSound').classList.toggle('on', false); }
-function toggleMusic() { SET.musicOn = !SET.musicOn; applyVolumes(); saveSettings(); updateSoundIcon(); toast(t(SET.musicOn ? 'musicOn' : 'musicOff')); if (SET.musicOn && AUD.ctx) { AUD.nextBar = AUD.ctx.currentTime + 0.1; } }
+function toggleMusic() { SET.musicOn = !SET.musicOn; applyVolumes(); saveSettings(); updateSoundIcon(); syncMusicTimer(); toast(t(SET.musicOn ? 'musicOn' : 'musicOff')); }
 function toggleSfx() { SET.sfxOn = !SET.sfxOn; applyVolumes(); saveSettings(); updateSoundIcon(); toast(t(SET.sfxOn ? 'sfxOn' : 'sfxOff')); }
-function toggleSound() { const on = !(SET.musicOn || SET.sfxOn); SET.musicOn = on; SET.sfxOn = on; applyVolumes(); saveSettings(); updateSoundIcon(); toast(t(on ? 'soundOn' : 'soundOff')); if (on && AUD.ctx) AUD.nextBar = AUD.ctx.currentTime + 0.1; }
+function toggleSound() { const on = !(SET.musicOn || SET.sfxOn); SET.musicOn = on; SET.sfxOn = on; applyVolumes(); saveSettings(); updateSoundIcon(); syncMusicTimer(); toast(t(on ? 'soundOn' : 'soundOff')); }
 function setQuality(q) {
   SET.quality = q; saveSettings();
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, q === 'low' ? 1 : 1.5)); renderer.setSize(innerWidth, innerHeight);
-  if (FX) FX.setSize(innerWidth, innerHeight);
+  rebuildFX();
   if (arenaPerf) { arenaPerf.stop(); arenaPerf = ARENA.perf.attach(perfTarget, { max: arenaPerfMax(q) }); }
   renderer.shadowMap.enabled = q !== 'low'; sun.castShadow = q !== 'low'; scene.traverse(o => { if (o.material) o.material.needsUpdate = true; });
   const w = q === 'low' ? 512 : 768; if (paintRT.width !== w) { paintRT.setSize(w, w * 3 / 4); G.dirtyTex = true; }
@@ -4868,6 +5051,15 @@ const pointers = new Map(); let strokePointer = null, pinch = null;
 // a touch waits for intent: the stroke starts after ~6 px of movement or ~120 ms of a single finger held,
 // so the first finger of a pinch never drops paint (mouse and pen start at once)
 let touchWait = null, touchHeld = null; const TOUCH_SLOP = 6, TOUCH_HOLD = 120, PINCH_DEADZONE = 12;
+// Normalize pointer event timestamps to the performance.now() timebase while preserving hardware event timing for slow-frame pinch take-back
+function evTime(e) {
+  const now = performance.now(), ts = e && e.timeStamp;
+  if (typeof ts === 'number' && Number.isFinite(ts) && ts > 0) {
+    if (Math.abs(now - ts) < 60000) return ts;
+    if (ts > 1e12 && performance.timeOrigin) { const rel = ts - performance.timeOrigin; if (Math.abs(now - rel) < 60000) return rel; }
+  }
+  return now;
+}
 function commitTouch(byHold) {
   const w = touchWait; touchWait = null; if (!w) return;
   // a stroke started by the hold timer remembers enough to be taken back if a second finger that touched
@@ -4890,7 +5082,7 @@ canvas.addEventListener('pointerdown', e => {
   pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
   if (pointers.size >= 2) {
     touchWait = null;
-    if (touchHeld && e.timeStamp - touchHeld.ts < TOUCH_HOLD) takeBackHeldTouch();
+    if (touchHeld && evTime(e) - touchHeld.ts < TOUCH_HOLD) takeBackHeldTouch();
     touchHeld = null; if (G.stroke) endStroke(); strokePointer = null;
     if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: CAM.zoom, active: false }; }
     return;
@@ -4899,7 +5091,7 @@ canvas.addEventListener('pointerdown', e => {
   const p = toSim(e.clientX, e.clientY); if (!inTray(p, 40)) return;
   try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
   G.hover = p;
-  if (e.pointerType === 'touch') { touchWait = { id: e.pointerId, x: p.x, y: p.y, cx: e.clientX, cy: e.clientY, ts: e.timeStamp }; return; }
+  if (e.pointerType === 'touch') { touchWait = { id: e.pointerId, x: p.x, y: p.y, cx: e.clientX, cy: e.clientY, ts: evTime(e) }; return; }
   strokePointer = e.pointerId; startStroke(p.x, p.y);
 });
 canvas.addEventListener('pointermove', e => {
@@ -4936,17 +5128,43 @@ canvas.addEventListener('touchmove', e => { if (e.cancelable) e.preventDefault()
 canvas.addEventListener('gesturestart', e => { if (e.cancelable) e.preventDefault(); });
 canvas.addEventListener('gesturechange', e => { if (e.cancelable) e.preventDefault(); });
 addEventListener('keydown', e => {
-  const tag = (e.target && e.target.tagName) || ''; if (tag === 'INPUT') return;
-  const k = e.key.toLowerCase();
-  if (k === 'm') { toggleMusic(); return; } if (k === 'x') { toggleSfx(); return; } if (k === 'l') { setLang(SET.lang === 'tr' ? 'en' : 'tr'); return; }
-  if (k === 'f' && G.state === 'play') { toggleFullscreen(); return; }
-  if (k === 'escape' && !$('wall').hidden) { closeWall(); return; }
-  if (k === 'escape' && !$('news').hidden) { closeNews(); return; }
-  if (k === 'p' || k === 'escape') {
-    if (G.state === 'play') { togglePause(); e.preventDefault(); }
-    else if (G.state === 'map' || G.state === 'gallery' && G.galleryFrom !== 'play') { if (k === 'escape') goTitle(); }
+  if (document.querySelector('.arena-modal')) return;
+  // Focus trap inside active modal dialogs (Tab / Shift+Tab)
+  if (e.key === 'Tab') {
+    const dlg = !$('lightbox').hidden ? $('lightbox') : (() => { const id = OVERLAYS.find(o => o !== 'title' && !$(o).hidden); return id ? $(id) : null; })();
+    if (dlg) {
+      const focusables = [...dlg.querySelectorAll('button:not([hidden]):not(:disabled), a[href]:not([hidden]), input:not([hidden]):not(:disabled), [tabindex]:not([tabindex="-1"]):not([hidden])')].filter(el => el.offsetParent !== null);
+      if (focusables.length) {
+        const first = focusables[0], lastEl = focusables[focusables.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !dlg.contains(document.activeElement))) { e.preventDefault(); lastEl.focus(); }
+        else if (!e.shiftKey && (document.activeElement === lastEl || !dlg.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+      }
+    }
     return;
   }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  const tag = (e.target && e.target.tagName) || ''; if (k !== 'escape' && (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT')) return;
+  if (!$('lightbox').hidden) { if (k === 'escape') { closeLightbox(); e.preventDefault(); } return; }
+  if (k === 'm') { toggleMusic(); return; } if (k === 'x') { toggleSfx(); return; } if (k === 'l') { setLang(SET.lang === 'tr' ? 'en' : 'tr'); return; }
+  const openOv = OVERLAYS.find(o => !$(o).hidden);
+  if (k === 'escape') {
+    if (openOv === 'wall') { closeWall(); e.preventDefault(); return; }
+    if (openOv === 'news') { closeNews(); e.preventDefault(); return; }
+    if (openOv === 'settings') { closeSettings(); e.preventDefault(); return; }
+    if (openOv === 'gallery') { closeGallery(); e.preventDefault(); return; }
+    if (openOv === 'map') { goTitle(); e.preventDefault(); return; }
+    if (openOv === 'pause') { togglePause(false); e.preventDefault(); return; }
+    if (!openOv && G.state === 'play') { togglePause(true); e.preventDefault(); return; }
+    return;
+  }
+  if (k === 'p') {
+    if (openOv === 'pause') { togglePause(false); e.preventDefault(); return; }
+    if (!openOv && G.state === 'play') { togglePause(true); e.preventDefault(); return; }
+    return;
+  }
+  if (openOv) return;
+  if (k === 'f' && G.state === 'play') { toggleFullscreen(); return; }
   if (G.state !== 'play' || G.paused) return;
   if (k === '1') setTool('brush'); else if (k === '2') setTool('biz'); else if (k === '3') setTool('tarak'); else if (k === '4') setTool('big');
   else if (k === 'z') undo(); else if (k === 'r') resetTray(); else if (k === 'h') showHint();
@@ -4956,22 +5174,25 @@ addEventListener('keydown', e => {
   else if (k === 'b' && G.free && !G.nefes) bindLastFree();
 });
 let rafId = null, last = performance.now();
-// Visibility-aware battery saver: pause the simulation loop and suspend AudioContext when tab is hidden
+// Visibility-aware battery saver: pause the simulation loop and suspend AudioContext when tab is hidden (honours Arena autoPause)
 function onVisibilityChange() {
-  G.hidden = document.hidden;
+  const ap = autoPauseOn();
+  G.hidden = document.hidden && ap;
   if (document.hidden) {
     if (G.stroke) endStroke();
     swishStop();
-    if (rafId) {
-      cancelAnimationFrame(rafId);
-      rafId = null;
-    }
-    if (AUD.ctx && AUD.ctx.state === 'running') {
-      AUD.ctx.suspend().catch(() => {});
+    if (ap) {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      if (AUD.ctx && AUD.ctx.state === 'running') {
+        AUD.ctx.suspend().catch(() => {});
+      }
     }
   } else {
     last = performance.now();
-    if (!rafId) {
+    if (!rafId && !glFail) {
       rafId = requestAnimationFrame(frame);
     }
     if (AUD.ctx && AUD.ctx.state === 'suspended') {
@@ -4979,6 +5200,7 @@ function onVisibilityChange() {
       if (SET.musicOn) AUD.nextBar = AUD.ctx.currentTime + 0.1;
     }
   }
+  syncMusicTimer();
 }
 document.addEventListener('visibilitychange', onVisibilityChange);
 
@@ -5061,6 +5283,25 @@ for (const b of $('segQ').children) b.addEventListener('click', () => { sfxClick
 $('bFull').addEventListener('click', toggleFullscreen);
 $('bDaily').addEventListener('click', () => { bootAudio(); sfxClick(); startDaily(); });
 $('bA11y').addEventListener('click', () => { sfxClick(); if (ARENA) ARENA.openSettings(); });
+$('bRDownload').addEventListener('click', () => {
+  sfxClick(); if (!G.sheetCanvas) return;
+  const bound = !!(G.lastResult && G.lastResult.bound);
+  const src = bound ? bindCover(G.sheetCanvas, 800, 600) : G.sheetCanvas;
+  downloadPng(src, `ebru-${G.L ? (G.L.index + 1) : 'kagit'}${bound ? '-kapak' : ''}.png`);
+});
+$('bPDownload').addEventListener('click', () => { sfxClick(); if (G.sheetCanvas) downloadPng(G.sheetCanvas, 'ebru-tek-nefes.png'); });
+$('bLbClose').addEventListener('click', () => { sfxClick(); closeLightbox(); });
+$('lightbox').addEventListener('click', e => { if (e.target === $('lightbox')) closeLightbox(); });
+$('bLbDownload').addEventListener('click', () => {
+  sfxClick(); if (!lbState) return;
+  const { src, bound, filename } = lbState;
+  if (bound) {
+    const im = new Image();
+    im.onload = () => { try { downloadPng(bindCover(im, 800, 600), filename || 'ebru-kapak.png'); } catch (e) { toast(t('downloadFail'), 'bad'); } };
+    im.onerror = () => toast(t('downloadFail'), 'bad');
+    im.src = src;
+  } else downloadPng(src, filename);
+});
 for (const id of ['bRShare', 'bPShare', 'bEShare']) $(id).addEventListener('click', () => { sfxClick(); if (ARENA && G.share) ARENA.share(G.share); });
 
 // ---------------------------------------------------------------------------
@@ -5077,6 +5318,7 @@ if (ARENA) {
   // Settings > Accessibility instead. Hidden tab: the loop already freezes (G.hidden); the music and effects stop too.
   ARENA.on('pause', () => { if (AUD.ctx && AUD.ctx.state === 'running') AUD.ctx.suspend().catch(() => {}); });
   ARENA.on('resume', () => { if (AUD.ctx && AUD.ctx.state === 'suspended') AUD.ctx.resume().catch(() => {}); });
+  ARENA.on('settings', () => { syncMusicTimer(); });
   const others = ARENA.games.filter(g => g !== 'ebru'), pick = others[Math.floor(Date.now() / 86400000) % others.length];
   for (const id of ['aPOther', 'aEOther']) $(id).href = 'https://furkiozknn.github.io/' + pick + '/';
 } else for (const id of ['bA11y', 'bRShare', 'bPShare', 'bEShare', 'aPOther', 'aEOther']) $(id).hidden = true;
@@ -5179,8 +5421,9 @@ function exportState() {
     hidden: G.hidden,
   });
 }
+const escHtml = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function frame(now) {
-  if (G.hidden || document.hidden) {
+  if (G.hidden) {
     rafId = null;
     return;
   }
@@ -5197,7 +5440,7 @@ function frame(now) {
   DBG.frames++; DBG.acc += dt;
   if (DBG.acc >= 0.5) {
     DBG.fps = Math.round(DBG.frames / DBG.acc); DBG.work = Math.round(DBG.workAcc / DBG.frames * 100) / 100; DBG.workAcc = 0; DBG.frames = 0; DBG.acc = 0; DBG.calls = renderer.info.render.calls; DBG.tris = renderer.info.render.triangles;
-    if (FLAG.debug) dbgEl.innerHTML = `fps ${DBG.fps} · js ${DBG.work} ms (max ${DBG.workMax.toFixed(1)}) · calls ${DBG.calls} · tris ${DBG.tris}\n${G.state}${G.paused ? ' (paused)' : ''} · lesson ${G.L ? G.L.index + 1 : '-'} · match ${Math.round(G.match * 100)}% · strokes ${G.strokes.length}\npolys ${G.sim.polys.length} · points ${G.sim.points} · zoom ${CAM.zoom.toFixed(2)}\n${DBG.gpu}${window.__errs.length ? '\n<span class="err">' + window.__errs.slice(-3).join('\n') + '</span>' : ''}`;
+    if (FLAG.debug) dbgEl.innerHTML = `fps ${DBG.fps} · js ${DBG.work} ms (max ${DBG.workMax.toFixed(1)}) · calls ${DBG.calls} · tris ${DBG.tris}\n${G.state}${G.paused ? ' (paused)' : ''} · lesson ${G.L ? G.L.index + 1 : '-'} · match ${Math.round(G.match * 100)}% · strokes ${G.strokes.length}\npolys ${G.sim.polys.length} · points ${G.sim.points} · zoom ${CAM.zoom.toFixed(2)}\n${escHtml(DBG.gpu)}${window.__errs.length ? '\n<span class="err">' + window.__errs.slice(-3).map(escHtml).join('\n') + '</span>' : ''}`;
     exportState();
   }
 }
@@ -5211,7 +5454,7 @@ window.ebruDebug = { G, LESSONS, PAL, BOT, PROG, buildTarget, matchScore, comput
   NEFES, WALL, beginNefes, nefesTimeUp, openWall, closeWall, undo, resetTray, goTitle, PINCH_DEADZONE, onVisibilityChange };
 
 // boot: texts, icons, hanging sheets from the gallery, then the targets one per task
-fillIcons(); $('logoBig').innerHTML = LOGO; $('logoEnd').innerHTML = LOGO; document.querySelector('.logo-s').innerHTML = LOGO;
+fillIcons(); $('logoBig').innerHTML = makeLogo('title'); $('logoEnd').innerHTML = makeLogo('end'); document.querySelector('.logo-s').innerHTML = makeLogo('hud');
 applyTexts(); refreshTitle(); updateSoundIcon();
 GALLERY.slice(-3).forEach((src, i) => { const img = new Image(); img.onload = () => setHangingTexture(i, img); img.src = src; });
 G.hangSlot = Math.min(3, GALLERY.length) % 3;
