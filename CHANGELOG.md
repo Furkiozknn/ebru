@@ -1,5 +1,14 @@
 # Değişiklik günlüğü
 
+## v2.4 · Aralık 2026
+
+Karşılaştırma turu. Dersler, puanlama, bulmaca üretimi, Tek Nefes ve mevcut kayıtlar değişmedi; yenilikler serbest tekneye ek niteliğindedir.
+
+### Yenilikler
+- **Yinele (redo):** Geri alınan hamle `Y` (ya da `Shift+Z`) ile geri getirilir; serbest teknede üst çubukta Yinele düğmesi vardır. 12 adım; yeni vuruş ya da tekne temizleme yineleme hattını bitirir. Tek Nefes'te kapalıdır.
+- **Kaldığın yerden devam (serbest tekne):** Yarım kalan serbest tekne vuruş listesi olarak otomatik kaydedilir ve tekne yeniden açılınca olduğu gibi gelir (temizlemek için `R`). Kâğıt galeriye alınınca ya da duraklatma menüsünden "Yeniden başla" denince kayıt silinir. Yeni kayıt anahtarı: `arena.ebru.tekne.v1`; `?auto`/`?nosave` yazmaz, bozuk veri yok sayılır.
+- **Hazır tepsi (Ayarlar, serbest tekne):** "Serbest tekne başlangıcı: Boş / Hazır tepsi". Hazır tepside birkaç damla ve bir tarak geçişi hazırdır; kendi dokunuşunu katmadan kâğıt alınamaz. Varsayılan Boş (`arena.ebru.settings` içinde `seed`).
+
 ## v2.3 · Aralık 2026
 
 Oynanış güncellemesi. Dersler, puanlama, bulmaca üretimi ve mevcut kayıtlar değişmedi; yeni özellikler ekleme niteliğindedir ve varsayılan olarak kapalı ya da yalnızca bilgi gösterir.

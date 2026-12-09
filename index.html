@@ -2722,6 +2722,7 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test,
     <button class="ibtn" id="bMap" data-tt="lessons"><i data-icon="map"></i></button>
     <button class="ibtn" id="bHint" data-tt="hint"><i data-icon="hint"></i></button>
     <button class="ibtn" id="bUndo" data-tt="undo"><i data-icon="undo"></i></button>
+    <button class="ibtn" id="bRedo" data-tt="redo" hidden><i data-icon="redo"></i></button>
     <button class="ibtn" id="bReset" data-tt="reset"><i data-icon="reset"></i></button>
     <button class="ibtn" id="bPause" data-tt="pause"><i data-icon="pause"></i></button>
     <button class="ibtn" id="bSound" data-tt="sound"><i data-icon="sound"></i></button>
@@ -2786,7 +2787,7 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test,
     <p class="rankline" id="rankLine"></p>
     <p class="fact" id="factLine"></p>
     <p class="footer">Claude Game Arena · <a href="https://github.com/Furkiozknn" target="_blank" rel="noopener">built by Claude Fable 5.1</a></p>
-    <p class="footer2"><button type="button" id="bNews"><span id="newsTag">v2.3 · Aralık 2026</span>&nbsp;·&nbsp;<span data-t="newsBtn"></span></button><a id="aHub" href="https://furkiozknn.github.io/" target="_blank" rel="noopener" data-t="moreGames"></a></p>
+    <p class="footer2"><button type="button" id="bNews"><span id="newsTag">v2.4 · Aralık 2026</span>&nbsp;·&nbsp;<span data-t="newsBtn"></span></button><a id="aHub" href="https://furkiozknn.github.io/" target="_blank" rel="noopener" data-t="moreGames"></a></p>
   </div>
 </div>
 
@@ -2824,6 +2825,7 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test,
     <div class="row"><span class="lbl" data-t="language"></span><div class="seg" id="segLang"><button data-v="tr">Türkçe</button><button data-v="en">English</button></div></div>
     <div class="row"><span class="lbl" data-t="quality"></span><div class="seg" id="segQ"><button data-v="low" data-t="low"></button><button data-v="high" data-t="high"></button></div></div>
     <div class="row"><span class="lbl" data-t="guideLbl"></span><div class="seg" id="segGuide"><button data-v="0" data-t="swOff"></button><button data-v="1" data-t="swOn"></button></div></div>
+    <div class="row"><span class="lbl" data-t="seedLbl"></span><div class="seg" id="segSeed"><button data-v="0" data-t="seedEmpty"></button><button data-v="1" data-t="seedReady"></button></div></div>
     <div class="row"><span class="lbl" data-t="cbLbl"></span><div class="seg" id="segCb"><button data-v="0" data-t="swOff"></button><button data-v="1" data-t="swOn"></button></div></div>
     <div class="row"><span class="lbl" data-t="fullscreen"></span><button class="btn" id="bFull"><i data-icon="full"></i><span data-t="fullscreen"></span></button></div>
     <button class="btn w" id="bA11y"><span data-t="a11y"></span></button>
@@ -2993,11 +2995,11 @@ const ARENA_URL = 'https://furkiozknn.github.io/ebru/';
 // first frame and skipped with ?noassets (or on file://, where WebGL cannot read a local image).
 const ASSETS = { used: !FLAG.noassets, loaded: [], failed: [], skipped: FLAG.noassets, note: 'stil-3d webp renders (characters, back wall) only, everything else procedural' };
 const KEY = 'arena.ebru.';
-const APP_VERSION = 'v2.3', APP_DATE = { tr: 'Aralık 2026', en: 'December 2026' };
+const APP_VERSION = 'v2.4', APP_DATE = { tr: 'Aralık 2026', en: 'December 2026' };
 function load(k, def) { try { const v = localStorage.getItem(KEY + k); return v ? Object.assign(def, JSON.parse(v)) : def; } catch (e) { return def; } }
 function store(k, v) { if (FLAG.nosave || FLAG.auto) return; try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
 const isPhone = matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 820;
-const SET = load('settings', { master: 0.8, music: 0.6, sfx: 0.8, lang: /^tr/i.test(navigator.language || '') ? 'tr' : 'en', quality: isPhone ? 'low' : 'high', musicOn: true, sfxOn: true, guide: false, cbLabels: false });
+const SET = load('settings', { master: 0.8, music: 0.6, sfx: 0.8, lang: /^tr/i.test(navigator.language || '') ? 'tr' : 'en', quality: isPhone ? 'low' : 'high', musicOn: true, sfxOn: true, guide: false, cbLabels: false, seed: false });
 if (FLAG.lang === 'tr' || FLAG.lang === 'en') SET.lang = FLAG.lang;
 if (FLAG.low) SET.quality = 'low';
 // v2 adds `seals` (master's seals per lesson); v1 saves load unchanged because missing fields keep their defaults
@@ -3057,14 +3059,15 @@ const I18N = {
     lessons: 'Dersler', begin: 'Başla', back: 'Geri', paused: 'Duraklatıldı', resume: 'Devam', restart: 'Dersi yeniden başlat', mainMenu: 'Ana menü',
     master: 'Ana ses', music: 'Müzik', effects: 'Efektler', language: 'Dil', quality: 'Kalite', low: 'Düşük', high: 'Yüksek', fullscreen: 'Tam ekran',
     match: 'Uyum', strokes: 'Hamle', target: 'Hedef', finished: 'Biten kâğıt', lay: 'Kâğıdı yatır', next: 'Sonraki ders', retry: 'Tekrar dene',
-    hint: 'İpucu (H)', undo: 'Geri al (Z)', reset: 'Tekneyi temizle (R)', pause: 'Duraklat (P)', sound: 'Ses', tool: 'Araç',
+    hint: 'İpucu (H)', undo: 'Geri al (Z)', redo: 'Yinele (Y)', reset: 'Tekneyi temizle (R)', pause: 'Duraklat (P)', sound: 'Ses', tool: 'Araç',
     brush: 'Fırça', biz: 'Biz', tarak: 'Tarak', big: 'Büyük damla', colours: 'Renkler', tools: 'Araçlar', par: 'Par', parN: 'Par {n} hamle',
     solved: 'Ders tamam!', notYet: 'Henüz değil', matchLbl: 'Uyum', strokesLbl: 'Hamle', starsLbl: 'Yıldız', newRecord: 'Yeni rekor!',
     needMatch: 'En az %80 uyum gerek', bestLine: 'En iyi: {s}/54 yıldız · {n}/18 ders', bestNone: 'Henüz tamamlanmış ders yok', contInfo: '(ders {n})',
     star1: 'Çöz (%80)', star2: '%90 uyum', star3: 'Par içinde', chapter: 'Bölüm', locked: 'Kilitli', freeTitle: 'Serbest tekne',
     ch1: 'Temel desenler', ch1d: 'Battal, gelgit, şal ve bülbül yuvası: fırça ve biz.', ch2: 'Taraklı desenler', ch2d: 'Tarakla taranan gelgitler, kılçıklı ve dalgalı taraklı.',
     ch3: 'Çiçekli ebru', ch3d: 'Hatip, lale, karanfil, sümbül, papatya ve gelincik.',
-    emptyTray: 'Tekne boş, önce boya serp', layAsk: 'Uyum %{p}: yine de yatırmak için bir kez daha bas', hintToast: 'İpucu: sonraki hamle teknede gösteriliyor', hintDone: 'Tüm hamleler yapıldı, kâğıdı yatır', undoNone: 'Geri alınacak hamle yok',
+    emptyTray: 'Tekne boş, önce boya serp', layAsk: 'Uyum %{p}: yine de yatırmak için bir kez daha bas', hintToast: 'İpucu: sonraki hamle teknede gösteriliyor', hintDone: 'Tüm hamleler yapıldı, kâğıdı yatır', undoNone: 'Geri alınacak hamle yok', redoNone: 'Yinelenecek hamle yok',
+    trayResumed: 'Kaldığın tekne geri geldi. Temizlemek için R.', seedLbl: 'Serbest tekne başlangıcı', seedEmpty: 'Boş', seedReady: 'Hazır tepsi', seedOwn: 'Önce tekneye kendi dokunuşunu kat',
     resetToast: 'Tekne temizlendi', laid: 'Kâğıt yatırıldı…', saved: 'Kâğıt galeriye alındı', galFull: 'Galeri dolu: en eski kâğıt çıkarıldı', galEmpty: 'Henüz kâğıt yok. Serbest teknede boya, Enter ile kâğıdı al.',
     musicOn: 'Müzik açık', musicOff: 'Müzik kapalı', sfxOn: 'Efektler açık', sfxOff: 'Efektler kapalı', soundOn: 'Ses açık', soundOff: 'Ses kapalı',
     toolLocked: 'Bu araç bu derste yok', colourLocked: 'Bu renk henüz açılmadı', newTool: 'Yeni araç: {n}', newColour: 'Yeni renk: {n}',
@@ -3100,6 +3103,7 @@ const I18N = {
     news3: 'Gerçek Düşük kalite ve kompakt mobil üst çubuk: düşük kalitede post-processing kapanır; telefonda üst çubuk iki satıra sığar.',
     news4: 'Erişilebilirlik uyumu: yazı ölçeği ve otomatik duraklatma ayarları oyuna bağlandı; tüm pencerelere dialog ve odak yönetimi eklendi.',
     news5: 'Kişisel rekorlar, ilk hamle rehberi ve boya numaraları: her dersin en iyi uyumu ders haritasında ve sonuç ekranında; Ayarlar\'dan rehber ve renk körlüğü numaraları açılır.',
+    news6: 'Yinele, kaldığın yerden devam ve hazır tepsi: serbest teknede geri aldığını Y ile geri getir; yarım kalan tekne yeniden açınca olduğu gibi gelir; Ayarlar\'dan başlangıcı "Hazır tepsi" yapabilirsin.',
     guideLbl: 'Her derste ilk hamle rehberi', cbLbl: 'Boya numaraları (renk körlüğü)', swOn: 'Açık', swOff: 'Kapalı',
     pbLine: 'Kişisel rekor: %{p} uyum', pbLineS: 'Kişisel rekor: %{p} uyum · {s} hamle', pbNew: 'Yeni kişisel rekor!', pbFirst: 'İlk denemen kaydedildi', pbMapTip: 'Rekor %{p}',
     download: 'PNG indir', downloaded: 'PNG indirildi', downloadFail: 'PNG indirilemedi', close: 'Kapat', zoomHint: 'Büyütmek için tıkla',
@@ -3113,14 +3117,15 @@ const I18N = {
     lessons: 'Lessons', begin: 'Begin', back: 'Back', paused: 'Paused', resume: 'Resume', restart: 'Restart lesson', mainMenu: 'Main menu',
     master: 'Master', music: 'Music', effects: 'Effects', language: 'Language', quality: 'Quality', low: 'Low', high: 'High', fullscreen: 'Fullscreen',
     match: 'Match', strokes: 'Strokes', target: 'Target', finished: 'Finished sheet', lay: 'Lay the paper', next: 'Next lesson', retry: 'Try again',
-    hint: 'Hint (H)', undo: 'Undo (Z)', reset: 'Clear the tray (R)', pause: 'Pause (P)', sound: 'Sound', tool: 'Tool',
+    hint: 'Hint (H)', undo: 'Undo (Z)', redo: 'Redo (Y)', reset: 'Clear the tray (R)', pause: 'Pause (P)', sound: 'Sound', tool: 'Tool',
     brush: 'Brush', biz: 'Awl (biz)', tarak: 'Comb (tarak)', big: 'Big drop', colours: 'Colours', tools: 'Tools', par: 'Par', parN: 'Par {n} strokes',
     solved: 'Lesson complete!', notYet: 'Not yet', matchLbl: 'Match', strokesLbl: 'Strokes', starsLbl: 'Stars', newRecord: 'New record!',
     needMatch: 'At least 80 % match needed', bestLine: 'Best: {s}/54 stars · {n}/18 lessons', bestNone: 'No lesson finished yet', contInfo: '(lesson {n})',
     star1: 'Solve (80 %)', star2: '90 % match', star3: 'Within par', chapter: 'Chapter', locked: 'Locked', freeTitle: 'Free tray',
     ch1: 'Basic patterns', ch1d: 'Battal, gelgit, şal and nightingale nest: brush and awl.', ch2: 'Combed patterns', ch2d: 'Combed gelgits, herringbone and wavy combs.',
     ch3: 'Flower ebru', ch3d: 'Hatip, tulip, carnation, hyacinth, daisy and poppy.',
-    emptyTray: 'The tray is empty, sprinkle some paint first', layAsk: 'Match {p} %: press again to lay the paper anyway', hintToast: 'Hint: the next stroke is shown on the tray', hintDone: 'All strokes made, lay the paper', undoNone: 'Nothing to undo',
+    emptyTray: 'The tray is empty, sprinkle some paint first', layAsk: 'Match {p} %: press again to lay the paper anyway', hintToast: 'Hint: the next stroke is shown on the tray', hintDone: 'All strokes made, lay the paper', undoNone: 'Nothing to undo', redoNone: 'Nothing to redo',
+    trayResumed: 'Your tray was restored. Press R to clear it.', seedLbl: 'Free tray start', seedEmpty: 'Empty', seedReady: 'Ready tray', seedOwn: 'Add a touch of your own to the tray first',
     resetToast: 'Tray cleared', laid: 'Paper laid…', saved: 'Sheet saved to the gallery', galFull: 'Gallery full: the oldest sheet was removed', galEmpty: 'No sheets yet. Paint in the free tray and press Enter to lift a sheet.',
     musicOn: 'Music on', musicOff: 'Music off', sfxOn: 'Effects on', sfxOff: 'Effects off', soundOn: 'Sound on', soundOff: 'Sound off',
     toolLocked: 'This tool is not part of this lesson', colourLocked: 'This colour is not unlocked yet', newTool: 'New tool: {n}', newColour: 'New colour: {n}',
@@ -3156,6 +3161,7 @@ const I18N = {
     news3: 'True Low quality & compact phone HUD: post-processing turns off on Low quality; the phone top bar now fits in two rows.',
     news4: 'Accessibility wiring: text scale and auto-pause settings now apply to the game, with dialog semantics and focus handling on every modal.',
     news5: 'Personal bests, first-stroke guide and pigment numbers: each lesson\'s best match shows on the lesson map and result card; turn on the guide and colour-blind numbers in Settings.',
+    news6: 'Redo, resume and a ready tray: bring back what you undid in the free tray with Y; an unfinished tray returns as you left it; switch the start to "Ready tray" in Settings.',
     guideLbl: 'First-stroke guide in every lesson', cbLbl: 'Pigment numbers (colour-blind aid)', swOn: 'On', swOff: 'Off',
     pbLine: 'Personal best: {p}% match', pbLineS: 'Personal best: {p}% match · {s} strokes', pbNew: 'New personal best!', pbFirst: 'Your first attempt is saved', pbMapTip: 'Best {p}%',
     download: 'Save PNG', downloaded: 'PNG saved', downloadFail: 'Could not save PNG', close: 'Close', zoomHint: 'Click to enlarge',
@@ -3176,6 +3182,7 @@ const ICON = {
   comb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18v4H3z"/><circle cx="6" cy="8" r="0.9" fill="currentColor"/><circle cx="12" cy="8" r="0.9" fill="currentColor"/><circle cx="18" cy="8" r="0.9" fill="currentColor"/><path d="M4 10v10M7 10v8M10 10v10M13 10v8M16 10v10M19 10v8M21 10v10"/></svg>',
   drop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/><circle cx="12" cy="14" r="2.2" fill="currentColor"/></svg>',
   hint: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="#120D0A"/></svg>',
+  redo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/><circle cx="16" cy="9" r="1" fill="currentColor"/></svg>',
   undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/><circle cx="8" cy="9" r="1" fill="currentColor"/></svg>',
   reset: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>',
   pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1.5"/><rect x="14" y="4" width="4" height="16" rx="1.5"/><circle cx="8" cy="12" r="1" fill="#120D0A"/><circle cx="16" cy="12" r="1" fill="#120D0A"/></svg>',
@@ -4329,7 +4336,7 @@ addEventListener('resize', onResize);
 const $ = id => document.getElementById(id);
 const G = {
   state: 'title', paused: false, free: false, lesson: 0, L: null, loaded: false,
-  sim: new Marble(), runner: null, stroke: null, strokes: [], undo: [],
+  sim: new Marble(), runner: null, stroke: null, strokes: [], undo: [], redo: [],
   tool: 'brush', colour: 0, match: 0, matchDirty: false, matchAt: 0, hint: null, hintT: 0,
   lay: null, hover: null, pressing: false, dirtyTex: true, time: 0, simming: false, sheetCanvas: null, lastResult: null,
   hangSlot: 0, settingsFrom: 'title', lastDir: [0, 1], hidden: false,
@@ -4433,7 +4440,9 @@ function startStroke(x, y) {
   if (G.nefes) { if (!nefesAllow(G.tool)) return; G.nefes.started = true; } // the clock starts at the first touch of the water
   x = clampS(x, 2, SW - 2); y = clampS(y, 2, SH - 2);
   G.undo.push({ snap: G.sim.snapshot(), strokes: G.strokes.slice() }); if (G.undo.length > 12) G.undo.shift();
-  G.stroke = { k: G.tool, c: G.colour, p: [[x, y]] }; G.runner = new StrokeRunner(G.sim, tools());
+  G.redo = []; // v2.4: a new stroke ends the redo line
+  G.stroke = { k: G.tool, c: G.colour, p: [[x, y]] }; if (G.free && !G.nefes) G.stroke.h = G.thick; // the water thickness, kept for the tray autosave
+  G.runner = new StrokeRunner(G.sim, tools());
   const ev = G.runner.begin(G.stroke, x, y); for (const e of ev) { sfxDrip(e.r); addRipple(e.x, e.y, e.r); }
   buzz(); HAPTIC.edge = paintLayersAt(x, y); // haptics: a tap on the water, and the paint layers under the tool's start point
   if (G.tool === 'biz' || G.tool === 'tarak') swishStart();
@@ -4461,19 +4470,28 @@ function endStroke() {
   G.dirtyTex = true; G.matchDirty = true;
   if (G.nefes) { G.undo.length = 0; nefesStroke(G.strokes[G.strokes.length - 1].k, rs ? rs.n : 0); }
   if (G.hint !== null) { G.hint = null; clearPulse(); }
-  redrawOverlay(); updateHud();
+  redrawOverlay(); updateHud(); saveTray();
 }
 function undo() {
   if (G.stroke) return;
   if (G.nefes) { toast(t('nefesNoUndo'), 'bad'); return; }
   if (!G.undo.length) { toast(t('undoNone')); return; }
-  const u = G.undo.pop(); G.sim.restore(u.snap); G.strokes = u.strokes; G.dirtyTex = true; G.matchDirty = true; sfxClick(); updateHud();
+  G.redo.push({ snap: G.sim.snapshot(), strokes: G.strokes.slice() }); if (G.redo.length > 12) G.redo.shift(); // v2.4: what undo takes away can be brought back
+  const u = G.undo.pop(); G.sim.restore(u.snap); G.strokes = u.strokes; G.dirtyTex = true; G.matchDirty = true; sfxClick(); updateHud(); saveTray();
+}
+// v2.4: redo, the mirror of undo (same 12 steps; any new stroke or a tray clear ends the line)
+function redo() {
+  if (G.stroke) return;
+  if (G.nefes) { toast(t('nefesNoUndo'), 'bad'); return; }
+  if (!G.redo.length) { toast(t('redoNone')); return; }
+  G.undo.push({ snap: G.sim.snapshot(), strokes: G.strokes.slice() }); if (G.undo.length > 12) G.undo.shift();
+  const u = G.redo.pop(); G.sim.restore(u.snap); G.strokes = u.strokes; G.dirtyTex = true; G.matchDirty = true; sfxClick(); updateHud(); saveTray();
 }
 function resetTray() {
   if (G.stroke) return;
   if (G.nefes) { toast(t('nefesNoUndo'), 'bad'); return; }
   G.undo.push({ snap: G.sim.snapshot(), strokes: G.strokes.slice() }); if (G.undo.length > 12) G.undo.shift();
-  G.sim.clear(); G.strokes = []; G.dirtyTex = true; G.matchDirty = true; G.match = 0; toast(t('resetToast')); sfxPaper(false); updateHud();
+  G.redo = []; G.sim.clear(); G.strokes = []; G.dirtyTex = true; G.matchDirty = true; G.match = 0; toast(t('resetToast')); sfxPaper(false); updateHud(); saveTray();
 }
 function setTool(k, silent) {
   if (!allowedTools().includes(k)) { if (!silent) toast(t('toolLocked'), 'bad'); return; }
@@ -4588,7 +4606,7 @@ function showNefesCoach() {
 function beginNefes() {
   G.free = true; G.L = null; G.state = 'play'; G.paused = false; G.daily = null;
   G.nefes = { left: NEFES.secs, breath: 0, drop: false, pass: false, started: false, over: false, drops: 0, shown: -1 };
-  G.sim.clear(); G.strokes = []; G.undo = []; G.stroke = null; G.hint = null; G.dirtyTex = true; G.crit = []; clearPulse(); hideCoach();
+  G.sim.clear(); G.strokes = []; G.undo = []; G.redo = []; G.stroke = null; G.hint = null; G.dirtyTex = true; G.crit = []; clearPulse(); hideCoach();
   $('bLay').classList.remove('pulse');
   buildSwatches(); setTool('brush', true); setColour(0, true);
   $('hLesson').textContent = t('nefes'); $('hMatchWrap').hidden = true; $('hStars').hidden = true; $('bGallery').hidden = true; $('bBindFree').hidden = true; $('segThick').hidden = true; $('bHint').hidden = true;
@@ -4599,7 +4617,7 @@ function beginNefes() {
 function nefesFinish(pressed) {
   const N = G.nefes; N.over = true;
   const secs = Math.round(N.started ? NEFES.secs - N.left : 0), breaths = N.breath + (N.drop ? 1 : 0);
-  G.strokes = []; G.undo = []; G.state = 'press'; hudVisible(false); $('bLay').classList.remove('pulse');
+  G.strokes = []; G.undo = []; G.redo = []; G.state = 'press'; hudVisible(false); $('bLay').classList.remove('pulse');
   $('pTitle').textContent = pressed ? t('pressTitle') : t('nefesEmpty');
   const cv = $('pSheet'), stamp = $('pStamp'); cv.hidden = !pressed; stamp.hidden = !pressed; $('bPDownload').hidden = !pressed;
   if (pressed) {
@@ -4643,6 +4661,7 @@ function closeWall() { showOverlay(G.wallFrom === 'press' ? 'press' : 'title'); 
 function layPaper() {
   if (G.state !== 'play' || G.paused || G.stroke) return;
   if (!G.sim.polys.length) { toast(t('emptyTray'), 'bad'); return; }
+  if (G.free && !G.nefes && G.strokes.length && G.strokes.every(s => SEED.includes(s))) { toast(t('seedOwn'), 'bad'); return; } // v2.4: the ready tray is not a sheet of your own until you add a stroke
   // below 80 % a lesson sheet fails: the first press only asks, a second press within 4 s lays it (not in free tray / Tek Nefes, never for the bot)
   if (!G.free && !BOT.on) {
     const m = G.matchDirty ? computeMatch() : G.match;
@@ -4717,7 +4736,7 @@ function finishSheet() {
   if (G.free) {
     const full = pushGallery(G.sheetCanvas, false);
     toast(full ? t('galFull') : t('saved'), 'good'); sfxChime(true);
-    G.strokes = []; G.undo = []; G.state = 'play'; updateHud();
+    G.strokes = []; G.undo = []; G.redo = []; G.state = 'play'; updateHud(); saveTray(); // the sheet is in the gallery: the autosaved tray is empty again
     // "Bind it" for the sheet just saved: the tray button pulses for a while
     const b = $('bBindFree'); b.hidden = false; b.classList.add('pulse'); clearTimeout(finishSheet.t); finishSheet.t = setTimeout(() => b.classList.remove('pulse'), 8000);
     return;
@@ -4868,7 +4887,7 @@ function startLesson(i, daily) {
 }
 function beginPlay() {
   const L = G.L; G.state = 'play'; G.paused = false; nefesOff();
-  G.sim.clear(); G.strokes = []; G.undo = []; G.stroke = null; G.hint = null; G.match = 0; G.matchDirty = false; G.dirtyTex = true; G.tier = 0; G.hintUsed = false; G.crit = []; clearPulse();
+  G.sim.clear(); G.strokes = []; G.undo = []; G.redo = []; G.stroke = null; G.hint = null; G.match = 0; G.matchDirty = false; G.dirtyTex = true; G.tier = 0; G.hintUsed = false; G.crit = []; clearPulse();
   $('bLay').classList.remove('pulse'); hideCoach();
   buildSwatches(); setTool(L.tools[0], true); setColour(L.colours[0], true);
   $('hLesson').textContent = lessonLabel(L); $('hMatchWrap').hidden = false; $('hStars').hidden = false; $('bGallery').hidden = true; $('bBindFree').hidden = true; $('segThick').hidden = true; $('bHint').hidden = false;
@@ -4880,12 +4899,61 @@ function beginPlay() {
     for (const c of L.colours) if (!prev.colours.includes(c)) toast(t('newColour', { n: PAL[c][SET.lang] }), 'good');
   }
 }
-function beginFree() {
+// v2.4 free tray: an unfinished tray is autosaved as its stroke list (arena.ebru.tekne.v1) and comes back on the next
+// visit; the optional "ready tray" (Settings) starts an empty tray with a few seeded drops and one comb pass.
+// Both replay strokes through the same StrokeRunner as the player, so nothing in the lessons or targets is touched.
+const TRAY_KEY = KEY + 'tekne.v1', TRAY_PTS = 10000, TRAY_MAX = 400;
+const TRAY_OFF = FLAG.auto || FLAG.nosave || Q.has('demo') || Q.has('capture');
+const SEED = [
+  { k: 'big', c: 0, h: 1, p: [[300, 230]] }, { k: 'big', c: 1, h: 1, p: [[560, 420]] }, { k: 'big', c: 2, h: 1, p: [[760, 230]] },
+  { k: 'big', c: 11, h: 1, p: [[400, 580]] }, { k: 'big', c: 4, h: 1, p: [[740, 590]] },
+  { k: 'brush', c: 3, h: 1, p: [[140, 400], [330, 410], [520, 395]] },
+  { k: 'tarak', c: 0, h: 1, p: [[60, 380], [500, 380], [960, 380]] },
+];
+function readTray() {
+  if (TRAY_OFF) return null;
+  try {
+    const r = JSON.parse(localStorage.getItem(TRAY_KEY) || 'null');
+    if (!r || r.v !== 1 || !Array.isArray(r.s) || !r.s.length || r.s.length > TRAY_MAX) return null;
+    const out = []; let pts = 0;
+    for (const st of r.s) {
+      if (!st || !['brush', 'biz', 'tarak', 'big'].includes(st.k) || !Number.isInteger(st.c) || st.c < 0 || st.c >= PAL.length || !Array.isArray(st.p) || !st.p.length) return null;
+      pts += st.p.length; if (pts > TRAY_PTS) return null;
+      const p = [];
+      for (const q of st.p) { if (!Array.isArray(q) || !Number.isFinite(q[0]) || !Number.isFinite(q[1]) || q[0] < 0 || q[0] > SW || q[1] < 0 || q[1] > SH) return null; p.push([q[0], q[1]]); }
+      out.push({ k: st.k, c: st.c, h: st.h === 0 || st.h === 2 ? st.h : 1, p });
+    }
+    return out;
+  } catch (e) { return null; }
+}
+function saveTray() {
+  if (TRAY_OFF || !G.free || G.nefes) return;
+  try {
+    if (!G.strokes.length) { localStorage.removeItem(TRAY_KEY); return; }
+    let pts = 0; const s = [];
+    for (const st of G.strokes) { pts += st.p.length; s.push({ k: st.k, c: st.c, h: st.h === undefined ? 1 : st.h, p: st.p.map(q => [Math.round(q[0] * 10) / 10, Math.round(q[1] * 10) / 10]) }); }
+    if (pts > TRAY_PTS || s.length > TRAY_MAX) return; // too long to keep: the last good save stays
+    localStorage.setItem(TRAY_KEY, JSON.stringify({ v: 1, s }));
+  } catch (e) { /* private mode or full storage: the tray simply is not kept */ }
+}
+function replayTray(list) {
+  G.sim.clear(); G.strokes = [];
+  for (const st of list) {
+    const R = new StrokeRunner(G.sim, THICK[st.h] || TOOL), p = st.p;
+    R.begin(st, p[0][0], p[0][1]); for (let i = 1; i < p.length; i++) R.move(p[i][0], p[i][1]); R.end();
+    G.strokes.push(st);
+  }
+  G.dirtyTex = true; G.matchDirty = true;
+}
+function beginFree(fresh) {
   G.free = true; G.L = null; G.state = 'play'; G.paused = false; nefesOff(); G.daily = null;
-  G.sim.clear(); G.strokes = []; G.undo = []; G.stroke = null; G.hint = null; G.dirtyTex = true; G.crit = []; clearPulse(); hideCoach();
+  G.sim.clear(); G.strokes = []; G.undo = []; G.redo = []; G.stroke = null; G.hint = null; G.dirtyTex = true; G.crit = []; clearPulse(); hideCoach();
+  if (fresh === true && !TRAY_OFF) { try { localStorage.removeItem(TRAY_KEY); } catch (e) { /* ignore */ } } // "restart" from the pause card: start over, forget the saved tray
+  let resumed = false; const saved = fresh === true ? null : readTray();
+  if (saved) { replayTray(saved); resumed = true; } else if (SET.seed && !TRAY_OFF) replayTray(SEED);
   buildSwatches(); setTool('brush', true); setColour(0, true); setThick(G.thick, true);
   $('hLesson').textContent = t('freeTitle'); $('hMatchWrap').hidden = true; $('hStars').hidden = true; $('bGallery').hidden = false; $('bBindFree').hidden = true; $('segThick').hidden = false; $('bHint').hidden = true;
-  showOverlay(null); hudVisible(true); updateHud(); redrawOverlay(); canvas.focus(); toast(t('freeHow'));
+  showOverlay(null); hudVisible(true); updateHud(); redrawOverlay(); canvas.focus(); toast(t(resumed ? 'trayResumed' : 'freeHow'));
 }
 function setThick(i, silent) {
   G.thick = i; for (const b of $('segThick').children) b.classList.toggle('on', +b.dataset.v === i);
@@ -4933,6 +5001,7 @@ function updateHud() {
   }
   if (G.nefes) nefesHud();
   $('bUndo').disabled = !G.undo.length;
+  $('bRedo').hidden = !(G.free && !G.nefes); $('bRedo').disabled = !G.redo.length; // v2.4: the redo button lives in the free tray (the lesson bar is full)
 }
 function togglePause(force) {
   if (G.state !== 'play') return;
@@ -4946,6 +5015,7 @@ function openSettings(from) {
   for (const b of $('segQ').children) b.classList.toggle('on', b.dataset.v === SET.quality);
   for (const b of $('segGuide').children) b.classList.toggle('on', (b.dataset.v === '1') === !!SET.guide);
   for (const b of $('segCb').children) b.classList.toggle('on', (b.dataset.v === '1') === !!SET.cbLabels);
+  for (const b of $('segSeed').children) b.classList.toggle('on', (b.dataset.v === '1') === !!SET.seed);
   showOverlay('settings');
 }
 function closeSettings() { saveSettings(); showOverlay(G.settingsFrom === 'pause' ? 'pause' : 'title'); if (G.settingsFrom === 'title') refreshTitle(); }
@@ -5104,7 +5174,7 @@ function commitTouch(byHold) {
   const w = touchWait; touchWait = null; if (!w) return;
   // a stroke started by the hold timer remembers enough to be taken back if a second finger that touched
   // within the hold window was still queued behind a slow frame (the pinch then never counts)
-  const keep = byHold ? { id: w.id, ts: w.ts, undo: G.undo.length, nefes: G.nefes ? { ...G.nefes } : null, ripples: G.ripples.length } : null;
+  const keep = byHold ? { id: w.id, ts: w.ts, undo: G.undo.length, redo: G.redo, nefes: G.nefes ? { ...G.nefes } : null, ripples: G.ripples.length } : null;
   strokePointer = w.id; startStroke(w.x, w.y); if (!G.stroke) strokePointer = null;
   touchHeld = G.stroke && keep;
 }
@@ -5112,7 +5182,7 @@ function takeBackHeldTouch() {
   const k = touchHeld; touchHeld = null;
   if (!k || !G.stroke || strokePointer !== k.id || G.undo.length !== k.undo + 1) return false;
   const u = G.undo.pop(); G.runner = null; G.stroke = null; G.pressing = false; swishStop();
-  G.sim.restore(u.snap); G.strokes = u.strokes; if (k.nefes && G.nefes) Object.assign(G.nefes, k.nefes);
+  G.sim.restore(u.snap); G.strokes = u.strokes; G.redo = k.redo || []; if (k.nefes && G.nefes) Object.assign(G.nefes, k.nefes);
   G.ripples.length = Math.min(G.ripples.length, k.ripples); G.dirtyTex = true; G.matchDirty = true; G.ovDirty = true; updateHud();
   return true;
 }
@@ -5207,7 +5277,7 @@ addEventListener('keydown', e => {
   if (k === 'f' && G.state === 'play') { toggleFullscreen(); return; }
   if (G.state !== 'play' || G.paused) return;
   if (k === '1') setTool('brush'); else if (k === '2') setTool('biz'); else if (k === '3') setTool('tarak'); else if (k === '4') setTool('big');
-  else if (k === 'z') undo(); else if (k === 'r') resetTray(); else if (k === 'h') showHint();
+  else if (k === 'z') { if (e.shiftKey) redo(); else undo(); } else if (k === 'y') redo(); else if (k === 'r') resetTray(); else if (k === 'h') showHint();
   else if (k === 'enter' && !(e.target && e.target.tagName === 'BUTTON')) { layPaper(); e.preventDefault(); }
   else if (k === 'g' && G.free && !G.nefes) openGallery('play');
   else if (k === 't' && G.free && !G.nefes) setThick((G.thick + 1) % 3);
@@ -5270,7 +5340,7 @@ function badgeList() {
 }
 function openNews() {
   $('newsVer').textContent = APP_VERSION + ' · ' + APP_DATE[SET.lang];
-  $('newsList').innerHTML = [5, 1, 2, 3, 4].map(n => `<li>${t('news' + n)}</li>`).join('');
+  $('newsList').innerHTML = [6, 5, 1, 2, 3].map(n => `<li>${t('news' + n)}</li>`).join('');
   const bl = badgeList(); $('badgeCount').textContent = `${bl.filter(b => b[1]).length}/${bl.length}`;
   $('badgeList').innerHTML = bl.map(([k, on]) => `<li class="badge${on ? ' on' : ''}"><span class="bd" aria-hidden="true">${on ? '\u2713' : ''}</span><span><b>${t(k)}</b>${t(k + 'D')}</span></li>`).join('');
   showOverlay('news'); $('news').scrollTop = 0;
@@ -5287,7 +5357,7 @@ $('bLang2').addEventListener('click', () => { setLang(SET.lang === 'tr' ? 'en' :
 $('bLang').addEventListener('click', () => { setLang(SET.lang === 'tr' ? 'en' : 'tr'); });
 $('bMapBack').addEventListener('click', () => { sfxClick(); goTitle(); });
 $('bResume').addEventListener('click', () => togglePause(false));
-$('bRestart').addEventListener('click', () => { sfxClick(); if (G.nefes) beginNefes(); else if (G.free) beginFree(); else beginPlay(); });
+$('bRestart').addEventListener('click', () => { sfxClick(); if (G.nefes) beginNefes(); else if (G.free) beginFree(true); else beginPlay(); });
 $('bNefes').addEventListener('click', () => { bootAudio(); sfxClick(); beginNefes(); });
 $('bWall').addEventListener('click', () => { bootAudio(); sfxClick(); openWall('title'); });
 $('bPWall').addEventListener('click', () => { sfxClick(); openWall('press'); });
@@ -5311,7 +5381,7 @@ function afterBreak(f) {
   if (breakBusy) return; breakBusy = true;
   Arena.portal.midgame().catch(() => false).then(() => { breakBusy = false; f(); });
 }
-$('bHint').addEventListener('click', showHint); $('bUndo').addEventListener('click', undo); $('bReset').addEventListener('click', resetTray);
+$('bHint').addEventListener('click', showHint); $('bUndo').addEventListener('click', undo); $('bRedo').addEventListener('click', redo); $('bReset').addEventListener('click', resetTray);
 $('bPause').addEventListener('click', () => togglePause()); $('bSound').addEventListener('click', toggleSound); $('bLay').addEventListener('click', layPaper);
 for (const b of document.querySelectorAll('#toolGrp .tbtn')) b.addEventListener('click', () => setTool(b.dataset.tool));
 $('sMaster').addEventListener('input', e => { SET.master = +e.target.value; applyVolumes(); });
@@ -5323,6 +5393,10 @@ for (const b of $('segQ').children) b.addEventListener('click', () => { sfxClick
 for (const b of $('segGuide').children) b.addEventListener('click', () => {
   SET.guide = b.dataset.v === '1'; saveSettings(); sfxClick();
   for (const x of $('segGuide').children) x.classList.toggle('on', x === b);
+});
+for (const b of $('segSeed').children) b.addEventListener('click', () => {
+  SET.seed = b.dataset.v === '1'; saveSettings(); sfxClick();
+  for (const x of $('segSeed').children) x.classList.toggle('on', x === b);
 });
 for (const b of $('segCb').children) b.addEventListener('click', () => {
   SET.cbLabels = b.dataset.v === '1'; saveSettings(); sfxClick();
