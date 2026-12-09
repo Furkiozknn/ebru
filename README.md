@@ -82,7 +82,7 @@
 | Tool: brush, awl, comb, big drop | Tool tray | `1` `2` `3` `4` |
 | Colour | Swatches | |
 | Zoom | Wheel / pinch | |
-| Undo / clear the tray | HUD buttons | `Z` / `R` |
+| Undo / redo / clear the tray | HUD buttons | `Z` / `Y` / `R` |
 | Lay the paper | Tray button | `Enter` |
 | Hint (ghost of next stroke) | HUD button | `H` |
 | Lesson map | HUD button, pause menu, result card | |
@@ -213,6 +213,14 @@ Gameplay update; lessons, scoring and existing saves are unchanged. Full list in
 - **Personal bests:** each lesson remembers your best match (and fewest strokes when solved); shown on the result card and the lesson map (save key `arena.ebru.rekor.v1`).
 - **First-stroke guide (Settings, off by default):** shows the free first-stroke ghost in every lesson, not only the first three.
 - **Pigment numbers (Settings, off by default):** fixed numbers on the pigment buttons and in the selected-pigment label, as a colour-blind aid.
+
+### v2.4 update (2026-12)
+
+Comparison round; lessons, scoring, One Breath and existing saves are unchanged. Full list in Turkish: [CHANGELOG.md](CHANGELOG.md).
+
+- **Redo:** bring back what you undid with `Y` (or `Shift+Z`); the free tray has a Redo button. 12 steps, off in One Breath.
+- **Resume the free tray:** an unfinished tray is autosaved as its stroke list and returns as you left it (save key `arena.ebru.tekne.v1`; cleared when a sheet is saved or on restart).
+- **Ready tray (Settings, off by default):** start the free tray with a few seeded drops and a comb pass; add a stroke of your own before lifting a sheet.
 
 ### Claude Game Arena
 
